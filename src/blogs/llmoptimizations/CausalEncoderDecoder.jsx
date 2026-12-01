@@ -1,10 +1,12 @@
+import { LuArrowUpRight } from 'react-icons/lu';
+
 export default function CausalEncoderDecoder() {
     return (
         <div>
             <p>
                 In a conventional decoder-only transformer, processing an uncached prompt requires running it through every layer. Each layer builds its KV cache from its own incoming hidden states, which depend on the preceding layer's output. A Causal Encoder Decoder (CED) changes this dependency so most prompt tokens can bypass the later layers' full computation.
             </p>
-            <h3>Architecture and KV Dependencies</h3>
+            <h3>Architecture</h3>
             <p>
                 CED divides the layers into an earlier encoder group and a later decoder group. Both groups use causal attention: a token can attend to itself and earlier tokens, but not future tokens. Unlike a conventional bidirectional encoder, this encoder cannot see the full sequence from every position.
             </p>
@@ -54,6 +56,16 @@ export default function CausalEncoderDecoder() {
             <p>
                 A useful mental model is prefill early exit: read most of the context through a shallower computation path, but retain the deeper path for generating the answer. This requires an architecture trained for that dependency structure; it is not simply truncating an ordinary model at inference time.
             </p>
+            <hr></hr>
+            <h3 className="headings">References</h3>
+            <ol>
+                <li>
+                    <a style={{ textAlign: 'left', fontSize: 'inherit' }}
+                        href="https://arxiv.org/pdf/2609.19969v1">
+                        DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression <LuArrowUpRight aria-hidden="true" />
+                    </a>
+                </li>
+            </ol>
         </div>
     )
 }

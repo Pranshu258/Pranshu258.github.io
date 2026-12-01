@@ -34,7 +34,7 @@ function SectionView() {
     useEffect(() => {
         window.scrollTo(0, 0);
         if (sectionMeta) {
-            document.title = `${sectionMeta.name} — Runtime optimizations for LLMs | Pranshu Gupta`;
+            document.title = `${sectionMeta.name} — Inference Optimizations for Large Language Models | Pranshu Gupta`;
         }
     }, [section, sectionMeta]);
 
@@ -66,7 +66,7 @@ function SectionView() {
 function TableOfContents() {
     useEffect(() => {
         window.scrollTo(0, 0);
-        document.title = 'Runtime optimizations for LLMs | blog by Pranshu Gupta';
+        document.title = 'Inference Optimizations for Large Language Models | blog by Pranshu Gupta';
     }, []);
 
     return (
@@ -95,22 +95,22 @@ export default function LLMOpt({ date }) {
     const displayDate = currentSection?.date || date;
     const shareLink = window.location.origin + location.pathname;
     const shareTitle = currentSection
-        ? `${currentSection.name} — Runtime optimizations for LLMs`
-        : 'Runtime optimizations for LLMs';
+        ? `${currentSection.name} — Inference Optimizations for Large Language Models`
+        : 'Inference Optimizations for Large Language Models';
 
     return (
         <div>
             <div className="row bhead">
                 <PiRobotDuotone className="bigger gt1" />
             </div>
-            <h1 className="title">Runtime optimizations for Large Language Models</h1>
+            <h1 className="title">Inference Optimizations for Large Language Models</h1>
             <p>Pranshu Gupta, {displayDate}</p>
             <Sharer className="sharer" link={shareLink} title={shareTitle} />
             <p className="introduction">
                 Large Language Models (LLMs) are a class of deep learning models that have gained significant attention
                 in recent years due to their ability to generate human-like text. However, the computational resources
                 required to train and deploy these models can be substantial. In this article, we explore some of the
-                runtime optimizations applied by hyperscalers to improve LLM inference performance and reduce resource
+                architectural and serving optimizations used to improve LLM inference performance and reduce resource
                 consumption.
             </p>
             <hr />
