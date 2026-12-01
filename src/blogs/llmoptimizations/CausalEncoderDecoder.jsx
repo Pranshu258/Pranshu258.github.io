@@ -1,4 +1,6 @@
 import { LuArrowUpRight } from 'react-icons/lu';
+import cedArchitectureSvg from './ced-architecture.svg?raw';
+import '../../styles/causalencoderdecoder.css';
 
 export default function CausalEncoderDecoder() {
     return (
@@ -16,6 +18,20 @@ export default function CausalEncoderDecoder() {
             <p>
                 DeepSeek's CED also retains local sliding-window attention. Unlike global KV, local KV is computed from each layer's own incoming hidden states. This means a recent window of prompt tokens still needs decoder computation to prepare the local state.
             </p>
+            <figure className="ced-figure">
+                <div className="ced-diagram-scroll" role="region" aria-label="DeepSeek-V4.1-Flash architecture">
+                    <div dangerouslySetInnerHTML={{ __html: cedArchitectureSvg }} />
+                </div>
+                <figcaption>
+                    Original schematic of the architecture reported in Figure 3 of the DeepSeek-V4.1-Flash paper
+                    (zero-based layer numbers). CSA2(r, mode) denotes compression ratio r and the KV/index reuse mode;
+                    every layer also includes local SWA (window 128).
+                    Solid arrows trace embeddings and hidden states; dashed arrows show KV, memory, indexing,
+                    and speculative-drafting dependencies. The active-token path into the decoder carries only
+                    the last up-to-128 prompt states during prefill, but every generated token during decode.
+                    DSpark is optional, not part of the mandatory next-token path.
+                </figcaption>
+            </figure>
             <h3>Prefill Computation</h3>
             <p>
                 For example, consider a model with a 20-layer encoder:
