@@ -1,0 +1,1 @@
+import{j as o}from"./index-RDPXNirX.js";import{k as t}from"./katex.min-DaikyePR.js";function a({tex:r,display:e=!1}){return o.jsx("span",{dangerouslySetInnerHTML:{__html:t.renderToString(r,{displayMode:e,throwOnError:!1})}})}export{a as E};
