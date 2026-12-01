@@ -3,6 +3,14 @@ import Eq from './Eq';
 import cedArchitectureSvg from './ced-architecture.svg?raw';
 import '../../styles/causalencoderdecoder.css';
 
+const referenceUrls = {
+    deepseek: 'https://arxiv.org/pdf/2609.19969v1',
+    mhc: 'https://arxiv.org/abs/2512.24880',
+    engram: 'https://arxiv.org/abs/2601.07372',
+    moe: 'https://arxiv.org/abs/2401.06066',
+    transformer: 'https://arxiv.org/abs/1706.03762',
+};
+
 export default function CausalEncoderDecoder() {
     return (
         <div>
@@ -72,25 +80,25 @@ export default function CausalEncoderDecoder() {
             <h3 className="headings" id="ced-diagram-terms">Glossary</h3>
             <p>
                 This original schematic is based on Figure 3 of the DeepSeek-V4.1-Flash paper.
-                Layer numbers start at 0. <a href="#ced-ref-deepseek">[1]</a>
+                Layer numbers start at 0. <a href={referenceUrls.deepseek}>[1]</a>
             </p>
             <ul>
                 <li>
                     <strong>Embeddings, hidden states, and output projection.</strong> Text embeddings represent
                     tokens as vectors. Transformer layers update these vectors into hidden states. The output
                     projection converts the final decoder states into vocabulary scores for predicting the next
-                    token. <a href="#ced-ref-transformer">[5]</a>
+                    token. <a href={referenceUrls.transformer}>[5]</a>
                 </li>
                 <li>
                     <strong>KV (keys and values).</strong> These are the representations that attention reads,
                     stored in a KV cache to avoid recomputing them. Decoder global KV comes from the final
                     encoder states, while local KV is produced separately in each layer.
-                    {' '}<a href="#ced-ref-deepseek">[1, Section 2.2]</a>
+                    {' '}<a href={referenceUrls.deepseek}>[1, Section 2.2]</a>
                 </li>
                 <li>
                     <strong>SWA (Sliding Window Attention).</strong> Local attention over a fixed-size window
                     of recent tokens. Every layer retains SWA; the first two encoder layers use it without
-                    global attention. <a href="#ced-ref-deepseek">[1, Sections 2.1 and 2.2]</a>
+                    global attention. <a href={referenceUrls.deepseek}>[1, Sections 2.1 and 2.2]</a>
                 </li>
                 <li>
                     <strong>CSA2 (Compressed Sparse Attention 2).</strong> Global attention that supports token
@@ -98,7 +106,7 @@ export default function CausalEncoderDecoder() {
                     In <Eq tex={String.raw`\mathrm{CSA2}(r,\text{mode})`} />, <Eq tex="r" /> is the token
                     compression ratio: 2 combines pairs of tokens into cache entries, while 1 leaves them
                     uncompressed. The mode controls cache and selection reuse.
-                    {' '}<a href="#ced-ref-deepseek">[1, Section 2.3]</a>
+                    {' '}<a href={referenceUrls.deepseek}>[1, Section 2.3]</a>
                 </li>
                 <li>
                     <strong>Full, Reindex, and Reuse modes.</strong>
@@ -108,49 +116,49 @@ export default function CausalEncoderDecoder() {
                         <li><strong>Reuse:</strong> reuses both global KV and the latest selection of entries.</li>
                     </ul>
                     In every mode, attention queries and local SWA KV are still computed in the current layer.
-                    {' '}<a href="#ced-ref-deepseek">[1, Section 2.3.1]</a>
+                    {' '}<a href={referenceUrls.deepseek}>[1, Section 2.3.1]</a>
                 </li>
                 <li>
                     <strong>Hierarchical sparse indexer and candidate pool.</strong> The first decoder Full
                     layer builds a shared pool of cache positions. Later Reindex layers search only this pool
                     when selecting entries for attention. The pool contains cache positions, not proposed
-                    output tokens. <a href="#ced-ref-deepseek">[1, Section 2.3.2]</a>
+                    output tokens. <a href={referenceUrls.deepseek}>[1, Section 2.3.2]</a>
                 </li>
                 <li>
                     <strong>MoE (Mixture of Experts).</strong> A feed-forward layer that routes each token
                     to a small subset of expert networks. DeepSeekMoE combines these routed experts with
-                    shared experts. <a href="#ced-ref-moe">[4]</a>
+                    shared experts. <a href={referenceUrls.moe}>[4]</a>
                 </li>
                 <li>
                     <strong>Single-Pass mHC (Manifold-Constrained Hyper-Connections).</strong> A
                     residual-connection scheme that mixes several hidden-state streams. The single-pass
                     variant uses mixing coefficients from the previous block, enabling kernel fusion that
-                    reduces memory traffic. <a href="#ced-ref-deepseek">[1, Section 2.4.1]</a>
-                    {' '}<a href="#ced-ref-mhc">[2]</a>
+                    reduces memory traffic. <a href={referenceUrls.deepseek}>[1, Section 2.4.1]</a>
+                    {' '}<a href={referenceUrls.mhc}>[2]</a>
                 </li>
                 <li>
                     <strong>Engram.</strong> A learned lookup memory keyed by short token sequences. It
                     supplies stored features to selected layers, complementing the transformer's computation.
-                    {' '}<a href="#ced-ref-deepseek">[1, Section 2.4.2]</a>
-                    {' '}<a href="#ced-ref-engram">[3]</a>
+                    {' '}<a href={referenceUrls.deepseek}>[1, Section 2.4.2]</a>
+                    {' '}<a href={referenceUrls.engram}>[3]</a>
                 </li>
                 <li>
                     <strong>DSpark.</strong> An optional speculative-decoding module that drafts candidate
                     tokens for the main model to verify. It can accelerate generation, but is not part of the
-                    mandatory encoder-decoder path. <a href="#ced-ref-deepseek">[1, Section 2.4.3]</a>
+                    mandatory encoder-decoder path. <a href={referenceUrls.deepseek}>[1, Section 2.4.3]</a>
                 </li>
                 <li>
                     <strong>Vision encoder, pixel unshuffle, and MLP projector.</strong> The vision encoder
                     extracts image features. Pixel unshuffle rearranges 3-by-3 feature neighborhoods into
                     channels. An MLP (multi-layer perceptron) then maps these features into visual embeddings
                     that the language model can process alongside text.
-                    {' '}<a href="#ced-ref-deepseek">[1, Section 2.1.1]</a>
+                    {' '}<a href={referenceUrls.deepseek}>[1, Section 2.1.1]</a>
                 </li>
                 <li>
                     <strong>Active-token path.</strong> During prefill, a bounded suffix of prompt states
                     is replayed through the decoder to approximately rebuild local attention state. During
                     decoding, every generated token passes through both encoder and decoder.
-                    {' '}<a href="#ced-ref-deepseek">[1, Sections 2.2 and 3.2.2]</a>
+                    {' '}<a href={referenceUrls.deepseek}>[1, Sections 2.2 and 3.2.2]</a>
                 </li>
             </ul>
             <hr></hr>
@@ -158,31 +166,31 @@ export default function CausalEncoderDecoder() {
             <ol>
                 <li id="ced-ref-deepseek">
                     <a style={{ textAlign: 'left', fontSize: 'inherit' }}
-                        href="https://arxiv.org/pdf/2609.19969v1">
+                        href={referenceUrls.deepseek}>
                         DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression <LuArrowUpRight aria-hidden="true" />
                     </a>
                 </li>
                 <li id="ced-ref-mhc">
                     <a style={{ textAlign: 'left', fontSize: 'inherit' }}
-                        href="https://arxiv.org/abs/2512.24880">
+                        href={referenceUrls.mhc}>
                         mHC: Manifold-Constrained Hyper-Connections <LuArrowUpRight aria-hidden="true" />
                     </a>
                 </li>
                 <li id="ced-ref-engram">
                     <a style={{ textAlign: 'left', fontSize: 'inherit' }}
-                        href="https://arxiv.org/abs/2601.07372">
+                        href={referenceUrls.engram}>
                         Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models <LuArrowUpRight aria-hidden="true" />
                     </a>
                 </li>
                 <li id="ced-ref-moe">
                     <a style={{ textAlign: 'left', fontSize: 'inherit' }}
-                        href="https://arxiv.org/abs/2401.06066">
+                        href={referenceUrls.moe}>
                         DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models <LuArrowUpRight aria-hidden="true" />
                     </a>
                 </li>
                 <li id="ced-ref-transformer">
                     <a style={{ textAlign: 'left', fontSize: 'inherit' }}
-                        href="https://arxiv.org/abs/1706.03762">
+                        href={referenceUrls.transformer}>
                         Attention Is All You Need <LuArrowUpRight aria-hidden="true" />
                     </a>
                 </li>
