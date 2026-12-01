@@ -7,19 +7,8 @@ import 'prismjs/components/prism-c';
 import 'prismjs/components/prism-cpp';
 import 'prismjs/components/prism-bash';
 import '../../styles/prism.css';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
+import Eq from './Eq';
 import { SiNvidia } from 'react-icons/si';
-
-function Eq({ tex, display = false }) {
-    return (
-        <span
-            dangerouslySetInnerHTML={{
-                __html: katex.renderToString(tex, { displayMode: display, throwOnError: false })
-            }}
-        />
-    );
-}
 
 function MermaidDiagram({ svg }) {
     return (

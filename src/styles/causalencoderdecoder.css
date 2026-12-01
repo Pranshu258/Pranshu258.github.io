@@ -103,3 +103,7 @@
     line-height: 1.5;
     text-align: left;
 }
+
+[id^="ced-ref-"] {
+    scroll-margin-top: 5rem;
+}

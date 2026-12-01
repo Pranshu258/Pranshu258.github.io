@@ -14,8 +14,8 @@ export const sections = [
     {
         slug: "causal-encoder-decoder",
         name: "Causal Encoder Decoder",
-        description: "",
-        date: "",
+        description: "Build decoder global KV directly from encoder outputs so most prompt tokens can skip decoder computation during prefill.",
+        date: "December 1, 2026",
     },
     // {
     //     slug: "multi-block-mode",
