@@ -12,6 +12,7 @@ import '../../styles/llmoptimizations.css';
 const sectionComponents = {
     'model-offloading':             React.lazy(() => import('./ModelOffloading')),
     'kv-cache-management':          React.lazy(() => import('./KVCacheManagement')),
+    'causal-encoder-decoder':       React.lazy(() => import('./CausalEncoderDecoder')),
     // 'packed-tensors':            React.lazy(() => import('./PackedTensors')),
     // 'multi-block-mode':          React.lazy(() => import('./MultiBlockMode')),
     // 'in-flight-batching':        React.lazy(() => import('./InFlightBatching')),

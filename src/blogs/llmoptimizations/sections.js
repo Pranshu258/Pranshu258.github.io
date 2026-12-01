@@ -11,6 +11,12 @@ export const sections = [
         description: "Cache the key and value tensors from previous tokens so the model avoids redundant recomputation during autoregressive decoding.",
         date: "March 15, 2026",
     },
+    {
+        slug: "causal-encoder-decoder",
+        name: "Causal Encoder Decoder",
+        description: "",
+        date: "",
+    },
     // {
     //     slug: "multi-block-mode",
     //     name: "Multi Block Mode",
