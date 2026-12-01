@@ -1,0 +1,67 @@
+%% Original schematic of the architecture reported in arXiv:2609.19969v1, Figure 3.
+%% This is not a reproduction or adaptation of the paper's artwork.
+%% Layer numbers are zero-based; each CSA2 layer also retains local SWA.
+%% Embedded rendering uses the site's theme styles in causalencoderdecoder.css.
+%% Embedded SVG headings are layered above connectors with theme-matched backgrounds.
+%% Embedded SVG encoder/decoder headings are rotated vertically to the left of their boxes.
+%% Embedded SVG indexer arrows enter its top edge and leave its bottom edge.
+%% Embedded SVG moves all inline repetition counts outside their boxes using N x notation.
+%%{init: {"theme": "base", "fontFamily": "Arial, sans-serif", "fontSize": "18px", "themeVariables": {"fontSize": "18px", "fontFamily": "Arial, sans-serif"}, "htmlLabels": false, "flowchart": {"htmlLabels": false, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 20, "wrappingWidth": 360, "subGraphTitleMargin": {"top": 4, "bottom": 12}}, "deterministicIds": true, "deterministicIDSeed": "deepseek-v41-architecture"}}%%
+flowchart TB
+    accTitle: DeepSeek-V4.1-Flash detailed architecture and hidden-state paths
+    accDescr: Text and visual embeddings enter a 20-layer causal encoder. The first two layers use SWA. Layers 2-19 repeat one CSA2 Full and five Reuse layers three times. All attention layers include DeepSeekMoE and local SWA. Engram feeds the encoder SWA and Full layers. The final encoder states both flow directly into the first decoder layer and supply its global KV projection. The 20-layer decoder starts with one Full and three Reuse layers, followed by four groups of one Reindex and three Reuse layers. The first decoder Full layer selects a hierarchical candidate pool for later Reindex layers. The decoder output predicts tokens; DSpark is an optional speculative drafter. During prefill only the last up-to-128 prompt hidden states traverse the full decoder; each generated token traverses both halves.
+
+    TEXT["Text embeddings"]
+    VISION["Vision encoder<br/>3 x 3 pixel unshuffle + MLP"]
+    VISUAL["Visual embeddings"]
+    EMBEDDINGS["Token embeddings<br/>Single-Pass mHC residual stream"]
+    ENGRAM["Engram<br/>Conditional memory"]
+
+    subgraph ENCODER["Encoder | 20 layers"]
+        E0["Layers 0-1<br/>2 x [SWA + MoE]"]
+        subgraph ENCODER_GROUP["Layers 2-19 | repeat 3x"]
+            EFULL["CSA2(2, Full) + MoE"]
+            EREUSE["5 x [CSA2(2, Reuse) + MoE]"]
+            EFULL --> EREUSE
+        end
+        HENC["Final encoder hidden states"]
+        E0 --> EFULL
+        EREUSE --> HENC
+    end
+
+    KV["Decoder global KV projection<br/>Source: final encoder states"]
+
+    subgraph DECODER["Decoder | 20 layers"]
+        subgraph FIRST_GROUP["Layers 20-23"]
+            DFULL["CSA2(1, Full) + MoE"]
+            DREUSE["3 x [CSA2(1, Reuse) + MoE]"]
+            DFULL --> DREUSE
+        end
+        subgraph LATER_GROUP["Layers 24-39 | repeat 4x"]
+            DREINDEX["CSA2(1, Reindex) + MoE"]
+            DREUSE2["3 x [CSA2(1, Reuse) + MoE]"]
+            DREINDEX --> DREUSE2
+        end
+        HDEC["Final decoder hidden states"]
+        DREUSE --> DREINDEX
+        DREUSE2 --> HDEC
+    end
+
+    POOL["Hierarchical sparse indexer<br/>Candidate pool"]
+    OUTPUT["Output projection<br/>Next-token prediction"]
+    DSPARK["DSpark<br/>Optional speculative drafter"]
+
+    TEXT --> EMBEDDINGS
+    VISION --> VISUAL --> EMBEDDINGS
+    EMBEDDINGS --> E0
+    ENGRAM -.-> E0
+    ENGRAM -.-> EFULL
+    HENC -->|"Active-token hidden states"| DFULL
+    HENC -.-> KV
+    KV -.->|"Global KV"| DFULL
+    DFULL -.->|"Select candidate pool"| POOL
+    POOL -.->|"Restrict Reindex search"| DREINDEX
+    HDEC --> OUTPUT
+    HDEC -.-> DSPARK
+
+    class HENC,KV shared

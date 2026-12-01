@@ -11,6 +11,12 @@ export const sections = [
         description: "Cache the key and value tensors from previous tokens so the model avoids redundant recomputation during autoregressive decoding.",
         date: "March 15, 2026",
     },
+    {
+        slug: "causal-encoder-decoder",
+        name: "Causal Encoder Decoder",
+        description: "Build decoder global KV directly from encoder outputs so most prompt tokens can skip decoder computation during prefill.",
+        date: "December 1, 2026",
+    },
     // {
     //     slug: "multi-block-mode",
     //     name: "Multi Block Mode",

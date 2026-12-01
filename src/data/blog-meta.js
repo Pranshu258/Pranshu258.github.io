@@ -5,8 +5,9 @@ const toSlug = (name) => name.replace(/\s+/g, '-').toLowerCase();
 
 export const blogMeta = [
     {
-        name: "Runtime optimizations for LLMs",
-        description: "Large Language Models (LLMs) are a class of deep learning models that have gained significant attention in recent years due to their ability to generate human-like text. In this article, we explore runtime optimizations that are used to improve performance and reduce resource consumption in production.",
+        name: "Inference Optimizations for Large Language Models",
+        slug: "runtime-optimizations-for-llms",
+        description: "Large Language Models (LLMs) are a class of deep learning models that have gained significant attention in recent years due to their ability to generate human-like text. In this article, we explore architectural and serving optimizations that improve inference performance and reduce resource consumption in production.",
         tags: ["Large Language Models", "Performance Optimization"],
         date: "March 8, 2026",
     },
@@ -94,4 +95,4 @@ export const blogMeta = [
         tags: ["Human Psychology", "Psycholinguistics"],
         date: "May 5, 2017",
     },
-].map((entry) => ({ ...entry, slug: toSlug(entry.name) }));
+].map((entry) => ({ ...entry, slug: entry.slug ?? toSlug(entry.name) }));
