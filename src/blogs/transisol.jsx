@@ -1,10 +1,11 @@
 import React from 'react';
 import Sharer from '../sharer';
+import BlogIntro from '../blog-intro';
 import '../styles/fonts.css';
 import '../styles/blog.css';
+import { FaDatabase } from 'react-icons/fa6';
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { FaDatabase } from 'react-icons/fa6';
 
 const markdown = `
 ## Transaction Anomalies
@@ -75,16 +76,17 @@ export default class TransIsol extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <FaDatabase className="bigger gt1" />
-                </div>
-                <h1 className="title">Transaction Isolation in Database Systems</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer className="sharer" link={window.location.href} title={"Transaction Isolation in Database Systems"}></Sharer>
-                <p className="introduction">
-                    Transactional database systems allow different isolation levels. An isolation level specifies how and when parts of the transaction can and should become visible to other transactions that are being executed at the same time. This article will explore the different isolation levels and how they affect the transactional behavior of the database system.<br></br>
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaDatabase className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Transaction Isolation in Database Systems</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer className="sharer" link={window.location.href} title={"Transaction Isolation in Database Systems"}></Sharer>
+                    <p className="introduction">
+                        Transactional database systems allow different isolation levels. An isolation level specifies how and when parts of the transaction can and should become visible to other transactions that are being executed at the same time. This article will explore the different isolation levels and how they affect the transactional behavior of the database system.<br></br>
+                    </p>
+                </BlogIntro>
                 <ReactMarkdown remarkPlugins={[remarkGfm]} children={markdown}></ReactMarkdown>
                 <hr style={{ backgroundColor: "white" }}></hr>
                 <h3 className="headings">References</h3>

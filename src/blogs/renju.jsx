@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 import RenjuGame from '../renju/RenjuGame';
 
 import "../styles/prism.css";
@@ -39,17 +40,18 @@ export default class Renju extends React.Component {
     render() {
         return (
             <div className="language-javascript">
-                <div className="row bhead">
-                    <FaGamepad className="bigger gt1" />
-                </div>
-                <h1 className="title">Renju - A Strategic Board Game with AI</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Renju - A Strategic Board Game with AI"}></Sharer>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaGamepad className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Renju - A Strategic Board Game with AI</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Renju - A Strategic Board Game with AI"}></Sharer>
 
-                <p className="introduction">
-                    Renju looks simple — place stones, get five in a row — but beneath that simplicity lies a game strategically rich enough that mathematicians proved perfect Black play always wins without special restrictions. This project trains a neural network to play it: six phases spanning supervised learning, reinforcement learning against a minimax engine, specialist training by color, human fine-tuning, and a live browser gym. The result runs fully in-browser via ONNX. On a 1,000-position tactical benchmark the deployed model reaches ~25% top-1 accuracy — up from ~12% for the supervised baseline — while minimax search achieves 86–98% on the same set. The gap is intentional context: the NN compresses everything into a single fast forward pass with no search, making it a fundamentally different kind of player.
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                    <p className="introduction">
+                        Renju looks simple — place stones, get five in a row — but beneath that simplicity lies a game strategically rich enough that mathematicians proved perfect Black play always wins without special restrictions. This project trains a neural network to play it: six phases spanning supervised learning, reinforcement learning against a minimax engine, specialist training by color, human fine-tuning, and a live browser gym. The result runs fully in-browser via ONNX. On a 1,000-position tactical benchmark the deployed model reaches ~25% top-1 accuracy — up from ~12% for the supervised baseline — while minimax search achieves 86–98% on the same set. The gap is intentional context: the NN compresses everything into a single fast forward pass with no search, making it a fundamentally different kind of player.
+                    </p>
+                </BlogIntro>
                 <h2 className="headings">Play the Game</h2>
                 <p>
                     Renju is deceptively simple in its rules but offers surprising strategic depth:

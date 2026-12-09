@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from '../sharer';
+import BlogIntro from '../blog-intro';
 import AntColonyVisualization from '../antcolony/AntColonyVisualization';
 import AntForagingVisualization from '../antcolony/AntForagingVisualization';
 import { FaBugs, FaCode, FaChevronDown, FaHeart } from 'react-icons/fa6';
@@ -88,20 +89,21 @@ export default class AntColonyOptimizationBlog extends React.Component {
     render() {
         return (
             <div className="blog-content">
-                <div className="row bhead">
-                    <FaBugs className="bigger gt1" />
-                </div>
-                <h1 className="title">Ant Colony Optimization</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer className="sharer" link={window.location.href} title={"Ant Colony Optimization"}></Sharer>
-                <p className="introduction">
-                    Nature is often the best optimizer. Many natural systems converge to efficient equilibria,
-                    and computer scientists have long tried to model those dynamics algorithmically. Ant Colony
-                    Optimization (ACO) is one such family of methods: simple agents exchange indirect signals and
-                    collectively discover high-quality paths. These ideas are especially useful for hard combinatorial
-                    problems, including the Traveling Salesman Problem.
-                </p>
-                <hr style={{ backgroundColor: "white" }} />
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaBugs className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Ant Colony Optimization</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer className="sharer" link={window.location.href} title={"Ant Colony Optimization"}></Sharer>
+                    <p className="introduction">
+                        Nature is often the best optimizer. Many natural systems converge to efficient equilibria,
+                        and computer scientists have long tried to model those dynamics algorithmically. Ant Colony
+                        Optimization (ACO) is one such family of methods: simple agents exchange indirect signals and
+                        collectively discover high-quality paths. These ideas are especially useful for hard combinatorial
+                        problems, including the Traveling Salesman Problem.
+                    </p>
+                </BlogIntro>
 
                 {/* ── Foraging Simulation ────────────────────────────── */}
                 <h2 className="headings">Ant Colony Simulation</h2>

@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import Sharer from '../sharer';
+import BlogIntro from '../blog-intro';
 import '../styles/fonts.css';
 import '../styles/blog.css';
 import { cancerViz } from '../data/cancerviz';
@@ -279,20 +280,21 @@ export default class CancerViz extends React.Component {
 
         return (
             <div>
-                <div className="row bhead">
-                    <FaStaffSnake className="bigger gt1" />
-                </div>
-                <h1 className="title">Statistical insights on Cancer in America</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer className="sharer" link={window.location.href} title={"Statistical insights on Cancer in America"}></Sharer>
-                <p className="introduction">
-                    Cancer is a group of diseases characterized by abnormal and uncontrolled growth of cells, that can invade and spread to other parts of the body. The United States Cancer Statistics (USCS) online databases in WONDER provide cancer incidence and mortality data for the country. In this article we will analyse the data to find trends and patterns in cancer incidences for leading cancer sites in the human body.
-                    <br></br>
-                </p>
-                <p className="blog-callout-note">
-                    <b>Note:</b> I am not a medical expert and the information provided in this article is based on publicly available data and research. Please consult a healthcare professional for any medical advice.
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaStaffSnake className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Statistical insights on Cancer in America</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer className="sharer" link={window.location.href} title={"Statistical insights on Cancer in America"}></Sharer>
+                    <p className="introduction">
+                        Cancer is a group of diseases characterized by abnormal and uncontrolled growth of cells, that can invade and spread to other parts of the body. The United States Cancer Statistics (USCS) online databases in WONDER provide cancer incidence and mortality data for the country. In this article we will analyse the data to find trends and patterns in cancer incidences for leading cancer sites in the human body.
+                        <br></br>
+                    </p>
+                    <p className="blog-callout-note">
+                        <b>Note:</b> I am not a medical expert and the information provided in this article is based on publicly available data and research. Please consult a healthcare professional for any medical advice.
+                    </p>
+                </BlogIntro>
                 <h2>What is Cancer?</h2>
                 <p>
                     Cell growth, division and cell death are critical but tightly regulated processes in the human body. Sometimes, this process breaks down and damaged cells can start to multiply and grow when they shouldn't. Such growths are called tumors, and can be benign (non-cancerous) or malignant (cancerous). Tumors become cancerous when they start invading nearby tissues and spreading to other parts of the body, a process called metastasis.

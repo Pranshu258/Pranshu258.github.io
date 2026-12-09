@@ -1,12 +1,13 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 
 import Prism from "prismjs";
+import { FaSquareJs as FaJsSquare } from 'react-icons/fa6';
 
 import "../styles/prism.css";
 import '../styles/fonts.css';
 import '../styles/blog.css';
-import { FaSquareJs as FaJsSquare } from 'react-icons/fa6';
 
 export default class Qoj extends React.Component {
     componentDidMount() {
@@ -17,16 +18,17 @@ export default class Qoj extends React.Component {
     render() {
         return (
             <div className="language-javascript">
-                <div className="row bhead">
-                    <FaJsSquare className="bigger gt1" />
-                </div>
-                <h1 className="title">Quirks of JavaScript - <br></br>The Language of the Web</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Quirks of JavaScript - The Language of the Web"}></Sharer>
-                <p className="introduction">
-                    JavaScript is one of the most widely used programing languages in the world. It is the langauge that drives almost all the client side code on the internet. However, it has become a language which most people use but don't love. One of the main reasons behind this is that most people don't know the language well enough to appreciate its edge cases. In this article we will discuss some of these edge cases and try to understand why things are the way they are!
-                    </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaJsSquare className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Quirks of JavaScript - <br></br>The Language of the Web</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Quirks of JavaScript - The Language of the Web"}></Sharer>
+                    <p className="introduction">
+                        JavaScript is one of the most widely used programing languages in the world. It is the langauge that drives almost all the client side code on the internet. However, it has become a language which most people use but don't love. One of the main reasons behind this is that most people don't know the language well enough to appreciate its edge cases. In this article we will discuss some of these edge cases and try to understand why things are the way they are!
+                        </p>
+                </BlogIntro>
                 <h3 className="headings">The Abstract Equality Operator</h3>
                 <p className="montserrat">
                     JavaScript has two equality operators the Abstract Equality Operator '==' and Strict Equality Operator '==='. The abstract equality expressions are evaluated as per the abstract equality comparison algorithm. Let's look at some examples:

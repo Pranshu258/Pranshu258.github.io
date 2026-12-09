@@ -1,12 +1,13 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 
 import '../styles/fonts.css';
 import '../styles/blog.css';
+import { FaServer } from 'react-icons/fa6';
 
 import dockerArch from "../images/dockerArch.png";
 import vmsdocker from "../images/vmvsdocker.png";
-import { FaServer } from 'react-icons/fa6';
 
 export default class Ovac extends React.Component {
     componentDidMount() {
@@ -16,13 +17,14 @@ export default class Ovac extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <FaServer className="bigger gt1" />
-                </div>
-                <h1 className="title">On Virtualization and Containers</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"On Virtualization and Containers"}></Sharer>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaServer className="bigger gt1" />
+                    </div>
+                    <h1 className="title">On Virtualization and Containers</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"On Virtualization and Containers"}></Sharer>
+                </BlogIntro>
                 <h3 className="roboto">Virtualization</h3>
                 <p>
                     Virtualization is a mechanism to share hardware resources amongst multiple operating system instances on the same machine. These operating system instances are called Virtual Machines and are isolated from one another. This reduces the investment required in hardware resources, as the same hardware can now be shared by multiple VMs allowing high density deployments on a single server.

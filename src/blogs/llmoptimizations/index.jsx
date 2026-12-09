@@ -3,6 +3,7 @@ import { Routes, Route, useParams, Link, useLocation } from 'react-router-dom';
 import { PiRobotDuotone } from 'react-icons/pi';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa6';
 import Sharer from '../../sharer';
+import BlogIntro from '../../blog-intro';
 import { sections } from './sections';
 import '../../styles/fonts.css';
 import '../../styles/blog.css';
@@ -89,7 +90,7 @@ function TableOfContents() {
     );
 }
 
-export default function LLMOpt({ date }) {
+export default function LLMOpt({ date, slug }) {
     const location = useLocation();
     const currentSection = sections.find(s => location.pathname.endsWith(s.slug));
     const displayDate = currentSection?.date || date;
@@ -100,20 +101,21 @@ export default function LLMOpt({ date }) {
 
     return (
         <div>
-            <div className="row bhead">
-                <PiRobotDuotone className="bigger gt1" />
-            </div>
-            <h1 className="title">Inference Optimizations for Large Language Models</h1>
-            <p>Pranshu Gupta, {displayDate}</p>
-            <Sharer className="sharer" link={shareLink} title={shareTitle} />
-            <p className="introduction">
-                Large Language Models (LLMs) are a class of deep learning models that have gained significant attention
-                in recent years due to their ability to generate human-like text. However, the computational resources
-                required to train and deploy these models can be substantial. In this article, we explore some of the
-                architectural and serving optimizations used to improve LLM inference performance and reduce resource
-                consumption.
-            </p>
-            <hr />
+            <BlogIntro slug={slug}>
+                <div className="row bhead">
+                    <PiRobotDuotone className="bigger gt1" />
+                </div>
+                <h1 className="title">Inference Optimizations for Large Language Models</h1>
+                <p>Pranshu Gupta, {displayDate}</p>
+                <Sharer className="sharer" link={shareLink} title={shareTitle} />
+                <p className="introduction">
+                    Large Language Models (LLMs) are a class of deep learning models that have gained significant attention
+                    in recent years due to their ability to generate human-like text. However, the computational resources
+                    required to train and deploy these models can be substantial. In this article, we explore some of the
+                    architectural and serving optimizations used to improve LLM inference performance and reduce resource
+                    consumption.
+                </p>
+            </BlogIntro>
             <Routes>
                 <Route index element={<TableOfContents />} />
                 <Route path=":section" element={<SectionView />} />

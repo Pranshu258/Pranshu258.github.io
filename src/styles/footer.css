@@ -1,8 +1,12 @@
-footer {
-    padding: 0;
+.site-footer {
+    --footer-text-color: var(--intro-text-color);
+    --surface-text-color: var(--intro-text-color);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    min-height: 60svh;
+    padding: 86px 24px;
     color: var(--footer-text-color);
-    background-image: var(--footer-background);
-    border-top: 1px solid var(--footer-border-color);
 }
 
 .footer-nav {
@@ -10,7 +14,7 @@ footer {
     justify-content: center;
     flex-wrap: wrap;
     gap: 28px;
-    padding-top: 44px;
+    padding-top: 0;
     margin-bottom: 0;
 }
 
@@ -51,7 +55,7 @@ footer {
 .footer-icon-divider {
     width: 36px;
     height: 1px;
-    background: var(--footer-border-color);
+    background: color-mix(in srgb, var(--surface-text-color) 20%, transparent);
     margin: 0 auto;
 }
 
@@ -59,7 +63,7 @@ footer {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.7rem;
     letter-spacing: 0.06em;
-    padding-bottom: 36px;
+    padding-bottom: 0;
     display: block;
     margin-top: 8px;
 }
@@ -69,11 +73,17 @@ footer {
 }
 
 #footerContent {
+    width: 100%;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: row;
+    justify-content: center;
     text-align: center;
+}
+
+#footerContent > .col-sm-8 {
+    min-width: 0;
 }
 
 #footerul {

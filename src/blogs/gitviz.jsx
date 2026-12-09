@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 
 import Prism from "prismjs";
 import Gist from 'super-react-gist';
@@ -26,22 +27,23 @@ export default class Gitviz extends React.Component {
     render() {
         return (
             <div className="language-python">
-                <div className="row bhead">
-                    <FaGithub className="bigger gt1" />
-                </div>
-                <h1 className="title">Exploring GitHub Repositories</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Exploring GitHub Repositories"}></Sharer>
-                <p className="introduction">
-                    Since its inception in 2007, GitHub has made huge progress in its adoption by the open-source community. Today, GitHub proudly hosts more than 100 million repositories created by coders all over the world. With more than 50 million users, it is true that "GitHub is how people build software". With so much public activity on the platform, it is a goldmine of data, which is made accessible to developers via the GitHub API.
-                    <br></br>
-                    In this post, we will look at two repositories which have become the flag-bearers of web development, Angular and React, and try to understand their journey over the past few years.
-                </p>
-                <p>
-                    The code for this post is available as a jupyter notebook on Google Colab.<br></br><br></br>
-                    <a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none" }} href="https://colab.research.google.com/drive/1bFCQI_0Gm5MpLGg0s1uKGF5fmu5EUrMJ?usp=sharing"><button className="btn btn-warning"><b style={{ padding: "0 10px 0 0px" }}>Open in Google Colab</b><FaExternalLinkAlt /></button></a>
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaGithub className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Exploring GitHub Repositories</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Exploring GitHub Repositories"}></Sharer>
+                    <p className="introduction">
+                        Since its inception in 2007, GitHub has made huge progress in its adoption by the open-source community. Today, GitHub proudly hosts more than 100 million repositories created by coders all over the world. With more than 50 million users, it is true that "GitHub is how people build software". With so much public activity on the platform, it is a goldmine of data, which is made accessible to developers via the GitHub API.
+                        <br></br>
+                        In this post, we will look at two repositories which have become the flag-bearers of web development, Angular and React, and try to understand their journey over the past few years.
+                    </p>
+                    <p>
+                        The code for this post is available as a jupyter notebook on Google Colab.<br></br><br></br>
+                        <a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none" }} href="https://colab.research.google.com/drive/1bFCQI_0Gm5MpLGg0s1uKGF5fmu5EUrMJ?usp=sharing"><button className="btn btn-warning"><b style={{ padding: "0 10px 0 0px" }}>Open in Google Colab</b><FaExternalLinkAlt /></button></a>
+                    </p>
+                </BlogIntro>
                 <h2 className="headings">GitHub Data Mining</h2>
                 <p>
                     We can use the GitHub rest API to collect data for commits, forks, issues, and pull requests. The API returns JSON objects which have all the information we need. To use the GitHub API, we have to create a personal access token (which is free), which can be done on the GitHub developer settings section on the settings page of our account. We may use the GitHub API without creating this token, but data collection will be slow because of rate-limiting.

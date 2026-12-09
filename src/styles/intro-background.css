@@ -1,0 +1,76 @@
+.intro-background {
+    position: relative;
+    isolation: isolate;
+    color: var(--intro-text-color);
+    background: var(--intro-backdrop-color);
+    overflow: hidden;
+}
+
+.intro-background::before {
+    position: absolute;
+    inset: -35%;
+    content: '';
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at var(--intro-black-position, 72% 64%), var(--intro-black-color), transparent 36%),
+        radial-gradient(ellipse at var(--intro-blue-position, 68% 32%), color-mix(in srgb, var(--intro-glow-color) 85%, transparent), transparent 53%),
+        radial-gradient(ellipse var(--intro-warm-shape, 34% 26% at 40% 72%), var(--intro-warm-color), transparent),
+        radial-gradient(ellipse var(--intro-highlight-shape, 20% 32% at 50% 70%), var(--intro-highlight-color), transparent),
+        radial-gradient(ellipse at var(--intro-violet-position, 28% 72%), var(--intro-violet-color), transparent 48%),
+        radial-gradient(ellipse at var(--intro-base-position, 55% 40%), var(--intro-glow-color), var(--intro-backdrop-color) 70%);
+    filter: blur(24px);
+    animation: intro-color-flow 24s ease-in-out infinite alternate;
+    animation-delay: var(--intro-flow-delay, 0s);
+    will-change: transform;
+}
+
+@keyframes intro-color-flow {
+    0% {
+        transform: translate3d(-6%, 4%, 0) rotate(-12deg) skew(-4deg, 3deg) scale(1);
+    }
+
+    50% {
+        transform: translate3d(5%, -3%, 0) rotate(2deg) skew(4deg, -3deg) scale(1.08);
+    }
+
+    100% {
+        transform: translate3d(-2%, 5%, 0) rotate(12deg) skew(-3deg, 4deg) scale(1.15);
+    }
+}
+
+.intro-background::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    content: '';
+    z-index: -1;
+    background: linear-gradient(to right, color-mix(in srgb, var(--intro-shadow-color) 40%, transparent), color-mix(in srgb, var(--intro-shadow-color) 50%, transparent) 55%, color-mix(in srgb, var(--intro-shadow-color) 40%, transparent));
+}
+
+.intro-grain {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--intro-grain-texture);
+    background-size: 180px 180px;
+    mix-blend-mode: soft-light;
+    opacity: 0.35;
+}
+
+@media (max-width: 767px) {
+    .intro-background::before {
+        inset: -35% -100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-background::before {
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+}

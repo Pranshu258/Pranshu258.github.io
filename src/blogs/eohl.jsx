@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 import '../styles/fonts.css';
 import '../styles/blog.css';
 import { FaLanguage } from 'react-icons/fa6';
@@ -12,16 +13,17 @@ export default class Eohl extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <FaLanguage className="bigger gt1" />
-                </div>
-                <h1 className="title">Evolution of Human Languages</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Evolution of Human Languages"}></Sharer>
-                <p className="introduction">
-                    Language is an essential part of our existence enabling us to transfer unlimited non-genetic information among individuals. But how, when and why exactly did we evolve to acquire the faculty of language is still unknown. Among the many theories that have been proposed to explain the evolution of language, some notable ones are – Mirror System, Computational, Technological and Cultural Hypothesis.
-                    </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaLanguage className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Evolution of Human Languages</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Evolution of Human Languages"}></Sharer>
+                    <p className="introduction">
+                        Language is an essential part of our existence enabling us to transfer unlimited non-genetic information among individuals. But how, when and why exactly did we evolve to acquire the faculty of language is still unknown. Among the many theories that have been proposed to explain the evolution of language, some notable ones are – Mirror System, Computational, Technological and Cultural Hypothesis.
+                        </p>
+                </BlogIntro>
                 <h3 className="headings">Mirror Neuron Theory of Language Evolution</h3>
                 <p>
                     This theory proposes that primitive language evolved from manual gestures. Gestures, both speech, and manual are governed by the mirror neuron system. Mirror neurons help us understand actions that others perform by mapping them to actions that we can perform ourselves.<br></br>

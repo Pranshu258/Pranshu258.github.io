@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from '../sharer';
+import BlogIntro from '../blog-intro';
 import '../styles/fonts.css';
 import '../styles/blog.css';
 import { FaNetworkWired } from 'react-icons/fa6';
@@ -13,16 +14,17 @@ export default class DNS extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <FaNetworkWired className="bigger gt1" />
-                </div>
-                <h1 className="title">Understanding the Domain Name System</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Understanding the Domain Name System"}></Sharer>
-                <p className="introduction">
-                    The purpose of DNS is to introduce levels of indirection between a resource and its location, along with convenience for humans and internet applications. For example, it is much easier to remember the name of the the server (www.microsoft.com) as compared to its actual location (an IP address such as 142.250.69.196).
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaNetworkWired className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Understanding the Domain Name System</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Understanding the Domain Name System"}></Sharer>
+                    <p className="introduction">
+                        The purpose of DNS is to introduce levels of indirection between a resource and its location, along with convenience for humans and internet applications. For example, it is much easier to remember the name of the the server (www.microsoft.com) as compared to its actual location (an IP address such as 142.250.69.196).
+                    </p>
+                </BlogIntro>
                 <h3 className="headings">Architecture</h3>
                 <p>There are two main components of DNS: </p>
                 <ol>

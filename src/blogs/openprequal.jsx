@@ -1,12 +1,13 @@
 import React from 'react';
 import Sharer from '../sharer';
+import BlogIntro from '../blog-intro';
 import '../styles/fonts.css';
 import '../styles/blog.css';
+import { TbLoadBalancer } from "react-icons/tb";
 
 import openprequal from '../images/openprequal/openprequal.svg';
 import { FaArrowUpRightFromSquare as FaExternalLinkAlt, FaGithub, FaGoogle, FaDiagramProject as FaHexagonNodes } from 'react-icons/fa6';
 import { MdArrowOutward } from "react-icons/md";
-import { TbLoadBalancer } from "react-icons/tb";
 
 export default class OpenPrequalBlog extends React.Component {
     constructor(props) {
@@ -25,38 +26,34 @@ export default class OpenPrequalBlog extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <TbLoadBalancer className="bigger gt1" />
-                </div>
-                <h1 className="title">Coding YouTube's load balancer using GitHub Copilot</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer className="sharer" link={window.location.href} title={"Coding YouTube's load balancer using GitHub Copilot"}></Sharer>
-
-                <h2>Introduction</h2>
-                <p>
-                    YouTube is the world's largest video sharing platform, where anyone can upload, watch and share videos for free. Over 100 hours of video content is uploaded every minute, a mind bending amount of content, ranging from adorable cats to deep scientific explainations. Load balancing is a critical component of any highly scalable service like YouTube. Google uses an algorithm that it calls <b>Prequal</b>, an abbreviation for "Probing to reduce Queueing and Latency", for load balacing services that make up the YouTube platform.
-                </p>
-                <p>
-                    Prequal is a load balancer for distributed multi-tenant systems, that aims to minimize real-time request latency in presence of heterogenous server capacities and non-uniform, time-varying antagonist load. In this article, we will explore an AI assisted implementation of this algorithm using Python's FastAPI. FastAPI is a popular web framework for building APIs with Python and has been optimized to be on par with NodeJS and Go (using libraries like Starlette and Pydantic).
-                </p>
-                <p className="blog-callout-warning">
-                    OpenPrequal is an experimental, personal project. FastAPI is very performant, but a Go implementation could still offer lower latency and higher throughput. With additional engineering effort, the Python version here can also be further optimized.
-                </p>
-                <a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none", marginRight: "10px" }} href="https://github.com/Pranshu258/OpenPrequal">
-                    <button className="btn btn-danger">
-                        <FaGoogle style={{ marginRight: '10px' }} />
-                        <b style={{ padding: "10px" }}>Google's Prequal Paper</b>
-                        <FaExternalLinkAlt style={{ marginLeft: '10px' }} />
-                    </button>
-                </a>
-                <a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none" }} href="https://github.com/Pranshu258/OpenPrequal">
-                    <button className="btn btn-primary">
-                        <FaGithub style={{ marginRight: '10px' }} />
-                        <b style={{ padding: "10px" }}>OpenPrequal on GitHub</b>
-                        <FaExternalLinkAlt style={{ marginLeft: '10px' }} />
-                    </button>
-                </a>
-                <hr style={{ backgroundColor: "white" }} />
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <TbLoadBalancer className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Coding YouTube's load balancer using GitHub Copilot</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer className="sharer" link={window.location.href} title={"Coding YouTube's load balancer using GitHub Copilot"}></Sharer>
+                    <p>
+                        YouTube is the world's largest video sharing platform, where anyone can upload, watch and share videos for free. Over 100 hours of video content is uploaded every minute, a mind bending amount of content, ranging from adorable cats to deep scientific explainations. Load balancing is a critical component of any highly scalable service like YouTube. Google uses an algorithm that it calls <b>Prequal</b>, an abbreviation for "Probing to reduce Queueing and Latency", for load balacing services that make up the YouTube platform.
+                    </p>
+                    <a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none", marginRight: "10px" }} href="https://github.com/Pranshu258/OpenPrequal">
+                        <button className="btn btn-danger">
+                            <FaGoogle style={{ marginRight: '10px' }} />
+                            <b style={{ padding: "10px" }}>Google's Prequal Paper</b>
+                            <FaExternalLinkAlt style={{ marginLeft: '10px' }} />
+                        </button>
+                    </a>
+                    <a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none" }} href="https://github.com/Pranshu258/OpenPrequal">
+                        <button className="btn btn-primary">
+                            <FaGithub style={{ marginRight: '10px' }} />
+                            <b style={{ padding: "10px" }}>OpenPrequal on GitHub</b>
+                            <FaExternalLinkAlt style={{ marginLeft: '10px' }} />
+                        </button>
+                    </a>
+                </BlogIntro>
+                                    <p>
+                        Prequal is a load balancer for distributed multi-tenant systems, that aims to minimize real-time request latency in presence of heterogenous server capacities and non-uniform, time-varying antagonist load. In this article, we will explore an AI assisted implementation of this algorithm using Python's FastAPI. FastAPI is a popular web framework for building APIs with Python and has been optimized to be on par with NodeJS and Go (using libraries like Starlette and Pydantic).
+                    </p>
                 <h2>Load Balancing using Reverse Proxy</h2>
                 <p>
                     A load balancer is a system that acts as a traffic proxy and disibutes network or application traffic across endpoints on a number of severs. This helps increase the overall performance and availability of applications by reducing the burden on idividual services and distributing deamnd across different surfaces. There are many load balacing algorithms that can be used, each having there pros and cons.

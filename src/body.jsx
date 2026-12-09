@@ -1,21 +1,14 @@
 import React from 'react';
 import { Link } from "react-router-dom";
 import { blogList } from './data/blogs'
-import { learningResources } from './data/learning'
 import { projectList } from './data/projects'
-import { publicationList } from './data/publications'
-import { createNextPageUpdater, createPreviousPageUpdater, getPageNumbers, getPageSlice, getTotalPages } from './utils/pagination';
 import {
-    FaArrowLeft,
     FaArrowRight,
     FaBlog,
     FaCode,
-    FaPalette,
-    FaScroll,
 } from 'react-icons/fa6';
 
-import { VscGithubProject } from "react-icons/vsc";
-import { LuNotebookPen, LuArrowUpRight, LuGraduationCap } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
 
 import './styles/fonts.css';
 import './styles/body.css';
@@ -33,31 +26,51 @@ import art7 from './images/art/IMG_3476.jpg';
 import art8 from './images/art/IMG_6424.jpg';
 import art9 from './images/art/IMG_8235.jpg';
 import art10 from './images/art/IMG_3730.jpg';
+import blogHero from './images/heroes/blog-language-model.jpg';
+import projectHero from './images/heroes/project-vector-field.jpg';
 
 import About from "./about";
+import Research from "./research";
+import ShowcaseSection from "./showcase-section";
+
+function BlogDetails({ blog }) {
+    return (
+        <>
+            <div className="showcase-meta">
+                {blog.tags.map((tag) => <span key={tag}>#{tag}</span>)}
+                <span className="showcase-secondary">{blog.date}</span>
+            </div>
+            <h3 className="showcase-title">
+                <Link to={"/blog/" + blog.slug}>
+                    {blog.name} <FaArrowRight aria-hidden="true" />
+                </Link>
+            </h3>
+            <p className="showcase-description">{blog.description}</p>
+        </>
+    );
+}
+
+function ProjectDetails({ project }) {
+    return (
+        <>
+            <div className="showcase-meta">
+                {project.tags.map((tag) => <span key={tag}>#{tag}</span>)}
+            </div>
+            <h3 className="showcase-title">
+                <a href={project.link} target="_blank" rel="noopener noreferrer">
+                    {project.name} <LuArrowUpRight aria-hidden="true" />
+                </a>
+            </h3>
+            <p className="showcase-description">{project.description}</p>
+        </>
+    );
+}
 
 export default class Body extends React.Component {
-    constructor(props) {
-        super(props);
-        this.blogSectionRef = React.createRef();
-        this.state = {
-            currentPage: 1,
-            blogsPerPage: 4,
-            blogSectionHeight: 0,
-        };
-    }
-
     componentDidMount() {
-        this.updateBlogSectionHeight();
         if (typeof window !== 'undefined') {
             window.addEventListener('hashchange', this.handleHashChange);
             this.scrollToHash(window.location.hash);
-        }
-    }
-
-    componentDidUpdate(prevProps, prevState) {
-        if (prevState.currentPage !== this.state.currentPage || prevState.blogsPerPage !== this.state.blogsPerPage) {
-            this.updateBlogSectionHeight();
         }
     }
 
@@ -67,32 +80,10 @@ export default class Body extends React.Component {
         }
     }
 
-    handleNextPage = () => {
-        this.setState(createNextPageUpdater(blogList.length, 'blogsPerPage', 'currentPage'));
-    };
-
-    handlePreviousPage = () => {
-        this.setState(createPreviousPageUpdater('currentPage'));
-    };
-
-    handlePageClick = (pageNumber) => {
-        this.setState({ currentPage: pageNumber });
-    };
-
     handleBlogLinkHover = (blogEntry) => {
         if (!preloadedBlogs.has(blogEntry.slug)) {
             preloadedBlogs.add(blogEntry.slug);
             blogEntry.loader();
-        }
-    };
-
-    updateBlogSectionHeight = () => {
-        if (!this.blogSectionRef.current) {
-            return;
-        }
-        const measuredHeight = this.blogSectionRef.current.clientHeight;
-        if (measuredHeight > this.state.blogSectionHeight) {
-            this.setState({ blogSectionHeight: measuredHeight });
         }
     };
 
@@ -115,197 +106,108 @@ export default class Body extends React.Component {
         if (!target) {
             return;
         }
-        const navbarOffset = 70;
+        const navbarOffset = ['publications', 'blog', 'projects', 'artworks'].includes(targetId) ? 0 : 70;
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarOffset;
         window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     };
 
     render() {
-        const {
-            currentPage,
-            blogsPerPage,
-            blogSectionHeight,
-        } = this.state;
-        const currentBlogs = getPageSlice(blogList, currentPage, blogsPerPage);
-        const blogTotalPages = getTotalPages(blogList.length, blogsPerPage);
-        const blogPageNumbers = getPageNumbers(blogTotalPages);
-
+        const [featuredBlog, ...remainingBlogs] = blogList;
+        const [featuredProject, ...remainingProjects] = projectList;
 
         return (
-            <div className="body content">
+            <div className="body content home-page">
+                <About />
                 <div className="container">
-                    <About />
-                    <hr></hr>
-                    <div className="row" id="publications">
-                        <div className="col-md-3">
-                            <br></br><br></br><br></br>
-                            <FaScroll className="big gt3" />
-                            <br></br><br></br>
-                            <h2 className="roboto">
-                                PAPERS
-                            </h2>
-                        </div>
-                        <div className="col-md-9">
-                            <br></br><br></br>
-                            <div style={{ paddingLeft: "5px" }}>
-                                {
-                                    publicationList.map((object, i) =>
-                                        <div key={object.name} style={{ marginBottom: i < publicationList.length - 1 ? '20px' : 0 }}>
-                                            <div className="featuredText pub-card">
-                                                <div className="pub-venue-row">
-                                                    <span className="pub-venue">{object.venue}</span>
-                                                    <span className="pub-role">{object.role}</span>
-                                                </div>
-                                                <a target="_blank" rel="noopener noreferrer" className="blogLink" href={object.link}>
-                                                    <h3 className="roboto">{object.name} <LuArrowUpRight style={{ fontSize: '75%', marginLeft: '8px' }} strokeWidth={3} /></h3>
-                                                </a>
-                                                <p>{object.description}</p>
-                                            </div>
-                                        </div>
-                                    )
-                                }
-                            </div>
-                            <br></br><br></br>
-                        </div>
-                    </div>
-                    <hr></hr>
-                    <div className="row" id="blog">
-                        <div className="col-md-3">
-                            <br></br><br></br><br></br>
-                            <LuNotebookPen className="big gt3" />
-                            <br></br><br></br>
-                            <h2 className="roboto">
-                                BLOG
-                            </h2>
-                        </div>
-                        <div className="col-md-9">
-                            <br></br><br></br>
-                            <div
-                                ref={this.blogSectionRef}
-                                style={{
-                                    paddingLeft: "5px",
-                                    minHeight: blogSectionHeight || undefined
-                                }}
+                    <Research />
+                    <hr className="home-section-divider" />
+                    <ShowcaseSection
+                        id="blog"
+                        title="BLOG"
+                        featured={
+                            <article
+                                className="showcase-featured"
+                                onMouseEnter={() => this.handleBlogLinkHover(featuredBlog)}
+                                onTouchStart={() => this.handleBlogLinkHover(featuredBlog)}
                             >
-                                {
-                                    currentBlogs.map((object, i) =>
-                                        <div
-                                            key={object.name}
-                                            style={{ marginBottom: i < currentBlogs.length - 1 ? '20px' : 0 }}
-                                            onMouseEnter={() => this.handleBlogLinkHover(object)}
-                                            onTouchStart={() => this.handleBlogLinkHover(object)}
-                                        >
-                                            <div className="featuredText blog-card">
-                                                <div className="pub-venue-row">
-                                                    {object.tags.map((tag, j) => <span key={j} className="blog-tag">#{tag}</span>)}
-                                                    <span className="pub-role">{object.date}</span>
-                                                </div>
-                                                <Link className="blogLink" to={"blog/" + object.slug}>
-                                                    <h3 className="roboto">{object.name} <FaArrowRight style={{ fontSize: '70%', marginLeft: '8px' }} /></h3>
-                                                </Link>
-                                                <p>{object.description}</p>
-                                            </div>
-                                        </div>
-                                    )
-                                }
-                            </div>
-                            <br></br>
-                            <div className="pagination-minimal">
-                                <button className="pagination-nav" onClick={this.handlePreviousPage} disabled={currentPage === 1}>
-                                    <FaArrowLeft style={{ fontSize: '0.7rem', marginRight: '6px' }} />Newer
-                                </button>
-                                <span className="pagination-info">Page {currentPage} of {blogTotalPages}</span>
-                                <button className="pagination-nav" onClick={this.handleNextPage} disabled={currentPage === blogTotalPages || blogTotalPages === 0}>
-                                    Older<FaArrowRight style={{ fontSize: '0.7rem', marginLeft: '6px' }} />
-                                </button>
-                            </div>
-                            <br></br>
+                                <Link
+                                    className="showcase-hero-link"
+                                    to={"/blog/" + featuredBlog.slug}
+                                    aria-label={`Read ${featuredBlog.name}`}
+                                >
+                                    <img
+                                        className="showcase-hero-image"
+                                        src={blogHero}
+                                        alt="Watercolor of two blue and ivory conversation bubbles"
+                                        width="1089"
+                                        height="1445"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </Link>
+                                <div className="showcase-featured-copy">
+                                    <BlogDetails blog={featuredBlog} />
+                                </div>
+                            </article>
+                        }
+                    >
+                        <div className="showcase-list">
+                            {remainingBlogs.map((blog) => (
+                                <article
+                                    key={blog.slug}
+                                    className="showcase-item"
+                                    onMouseEnter={() => this.handleBlogLinkHover(blog)}
+                                    onTouchStart={() => this.handleBlogLinkHover(blog)}
+                                >
+                                    <BlogDetails blog={blog} />
+                                </article>
+                            ))}
                         </div>
-                    </div>
-                    <hr></hr>
-                    <div className="row" id="learning">
-                        <div className="col-md-3">
-                            <br></br><br></br><br></br>
-                            <LuGraduationCap className="big gt3" />
-                            <br></br><br></br>
-                            <h2 className="roboto">
-                                LEARNING
-                            </h2>
+                    </ShowcaseSection>
+                    <hr className="home-section-divider" />
+                    <ShowcaseSection
+                        id="projects"
+                        title="PROJECTS"
+                        featured={
+                            <article className="showcase-featured">
+                                <a
+                                    className="showcase-hero-link"
+                                    href={featuredProject.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`View ${featuredProject.name} on GitHub`}
+                                >
+                                    <img
+                                        className="showcase-hero-image"
+                                        src={projectHero}
+                                        alt="Watercolor of a swirling vector field over a triangular mesh"
+                                        width="550"
+                                        height="732"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </a>
+                                <div className="showcase-featured-copy">
+                                    <ProjectDetails project={featuredProject} />
+                                </div>
+                            </article>
+                        }
+                    >
+                        <div className="showcase-list">
+                            {remainingProjects.map((project) => (
+                                <article className="showcase-item" key={project.link}>
+                                    <ProjectDetails project={project} />
+                                </article>
+                            ))}
                         </div>
-                        <div className="col-md-9">
-                            <br></br><br></br>
-                            <div style={{ paddingLeft: '5px' }}>
-                                {learningResources.map((resource, i) => (
-                                    <div
-                                        key={resource.name}
-                                        className="featuredText pub-card"
-                                        style={{ marginBottom: i < learningResources.length - 1 ? '20px' : 0 }}
-                                    >
-                                        <div className="pub-venue-row">
-                                            <span className="pub-venue">{resource.type}</span>
-                                            {resource.tags.map((tag) => (
-                                                <span key={tag} className="blog-tag">#{tag}</span>
-                                            ))}
-                                        </div>
-                                        {resource.external ? (
-                                            <a
-                                                className="blogLink"
-                                                href={resource.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >
-                                                <h3 className="roboto">{resource.name} <LuArrowUpRight style={{ fontSize: '75%', marginLeft: '8px' }} strokeWidth={3} /></h3>
-                                            </a>
-                                        ) : (
-                                            <Link className="blogLink" to={resource.link}>
-                                                <h3 className="roboto">{resource.name} <FaArrowRight style={{ fontSize: '70%', marginLeft: '8px' }} /></h3>
-                                            </Link>
-                                        )}
-                                        <p>{resource.description}</p>
-                                    </div>
-                                ))}
-                            </div>
-                            <br></br><br></br>
-                        </div>
-                    </div>
-                    <hr></hr>
-                    <div className="row" id="projects">
-                        <div className="col-md-3">
-                            <br></br><br></br><br></br>
-                            <VscGithubProject className="big gt3" />
-                            <br></br><br></br>
-                            <h2 className="roboto">
-                                PROJECTS
-                            </h2>
-                        </div>
-                        <div className="col-md-9">
-                            <br></br><br></br>
-                            <div style={{ paddingLeft: '5px' }}>
-                                {projectList.map((object, i) =>
-                                    <div key={object.name} className="pub-card project-card" style={{ marginBottom: i < projectList.length - 1 ? '20px' : 0 }}>
-                                        <div className="pub-venue-row">{object.tags.map((tag, j) => <span key={j} className="blog-tag">#{tag}</span>)}</div>
-                                        <h3 className="roboto">{object.name}</h3>
-                                        <p>{object.description}</p>
-                                        <a href={object.link} target="_blank" rel="noopener noreferrer" className="accordion-link">
-                                            View on GitHub <LuArrowUpRight style={{ marginLeft: '4px' }} strokeWidth={3} />
-                                        </a>
-                                    </div>
-                                )}
-                            </div>
-                            <br></br><br></br>
-                        </div>
-                    </div>
-                    <hr></hr>
-                    <div className="row" id="artworks">
-                        <div className="col-md-3">
-                            <br></br><br></br><br></br>
-                            <FaPalette className="big gt3" />
-                            <br></br><br></br>
-                            <h2 className="roboto">
+                    </ShowcaseSection>
+                    <hr className="home-section-divider" />
+                    <section className="home-artworks-section" id="artworks" aria-labelledby="artworks-title">
+                        <div className="home-artworks-header">
+                            <h2 className="showcase-heading" id="artworks-title">
                                 ARTWORKS
                             </h2>
-                            <br></br>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
+                            <div className="home-artworks-links">
                                 <Link to="artworks/" className="accordion-link">
                                     Artist's Bio <FaArrowRight style={{ marginLeft: '6px' }} />
                                 </Link>
@@ -314,20 +216,16 @@ export default class Body extends React.Component {
                                 </a>
                             </div>
                         </div>
-                        <div className="col-md-9">
-                            <br></br><br></br>
-                            <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                                {[[art1,art5,art4],[art6,art8,art2,art10],[art7,art3,art9]].map((col, ci) => (
-                                    <div key={ci} style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                                        {col.map((src, i) => (
-                                            <img key={i} alt="" src={src} style={{ width: '100%', display: 'block', borderRadius: '4px' }} />
-                                        ))}
-                                    </div>
-                                ))}
-                            </div>
-                            <br></br><br></br><br></br>
+                        <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                            {[[art1,art5,art4],[art6,art8,art2,art10],[art7,art3,art9]].map((col, ci) => (
+                                <div key={ci} style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                                    {col.map((src, i) => (
+                                        <img key={i} alt="" src={src} style={{ width: '100%', display: 'block', borderRadius: '4px' }} />
+                                    ))}
+                                </div>
+                            ))}
                         </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         );
