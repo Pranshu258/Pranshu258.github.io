@@ -1,0 +1,1 @@
+import{c as e}from"./index-DbHcefkK.js";import{t}from"./katex.min-lq7vUodo.js";var n=e();function r({tex:e,display:r=!1}){return(0,n.jsx)(`span`,{dangerouslySetInnerHTML:{__html:t.renderToString(e,{displayMode:r,throwOnError:!1})}})}export{r as t};
