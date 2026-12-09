@@ -1,8 +1,10 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 
 import '../styles/fonts.css';
 import '../styles/blog.css';
+import { FaCirclePlay as FaPlayCircle } from 'react-icons/fa6';
 
 import Countrycloudblack from "../images/Countrycloudblack.png"
 import Folkcloudblack from "../images/Folkcloudblack.png"
@@ -40,7 +42,6 @@ import cluster16 from "../images/cluster16.png"
 import cluster2wc from "../images/wc_cluster2.png"
 import cluster11wc from "../images/wc_cluster11.png"
 import cluster16wc from "../images/wc_cluster16.png"
-import { FaCirclePlay as FaPlayCircle } from 'react-icons/fa6';
 
 export default class Avatoom extends React.Component {
     componentDidMount() {
@@ -50,31 +51,32 @@ export default class Avatoom extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <FaPlayCircle className="bigger gt1" />
-                </div>
-                <h1 className="title">A voyage across the Ocean of Music</h1>
-                <p>
-                    <a style={{ textDecoration: "none" }} href="https://www.linkedin.com/in/jonathanlafiandra/">Jonathan Lafiandra</a>,
-                    <a style={{ textDecoration: "none" }} href="https://pranshu258.github.io/"> Pranshu Gupta</a>,
-                    <a style={{ textDecoration: "none" }} href="https://shrija14.github.io/"> Shrija Mishra</a>,
-                    <a style={{ textDecoration: "none" }} href="https://www.linkedin.com/in/shubhangi-upasani-1b3419182/"> Shubhangi Upasani</a>,
-                    <a style={{ textDecoration: "none" }} href="https://www.linkedin.com/in/yuliliu97/"> Yuli Liu</a>
-                    <br></br>
-                    {this.props.date}
-                </p>
-                <Sharer link={window.location.href} title={"A voyage across the Ocean of Music"}></Sharer>
-                <p className="introduction">
-                    In the world today, there is more music than ever before. This abundance of musical data provides
-                    opportunities for us to take advantage of it. One of the facets of the music industry right now is
-                    that redundant lyrics sell extremely well. We wanted to take advantage of this formulaic industry
-                    and automate the process of generating lyrics in order to make the music industry more efficient and
-                    versatile. Our objective with this post is to analyze the current ocean of music out there and
-                    find patterns that can be used to create new lyrics. Through this experiment, we aim to generate new lyrics
-                    specific to ten different genres and shed some light on several related aspects like their
-                    popularity prediction, clustering and genre classification.
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaPlayCircle className="bigger gt1" />
+                    </div>
+                    <h1 className="title">A voyage across the Ocean of Music</h1>
+                    <p>
+                        <a style={{ textDecoration: "none" }} href="https://www.linkedin.com/in/jonathanlafiandra/">Jonathan Lafiandra</a>,
+                        <a style={{ textDecoration: "none" }} href="https://pranshu258.github.io/"> Pranshu Gupta</a>,
+                        <a style={{ textDecoration: "none" }} href="https://shrija14.github.io/"> Shrija Mishra</a>,
+                        <a style={{ textDecoration: "none" }} href="https://www.linkedin.com/in/shubhangi-upasani-1b3419182/"> Shubhangi Upasani</a>,
+                        <a style={{ textDecoration: "none" }} href="https://www.linkedin.com/in/yuliliu97/"> Yuli Liu</a>
+                        <br></br>
+                        {this.props.date}
+                    </p>
+                    <Sharer link={window.location.href} title={"A voyage across the Ocean of Music"}></Sharer>
+                    <p className="introduction">
+                        In the world today, there is more music than ever before. This abundance of musical data provides
+                        opportunities for us to take advantage of it. One of the facets of the music industry right now is
+                        that redundant lyrics sell extremely well. We wanted to take advantage of this formulaic industry
+                        and automate the process of generating lyrics in order to make the music industry more efficient and
+                        versatile. Our objective with this post is to analyze the current ocean of music out there and
+                        find patterns that can be used to create new lyrics. Through this experiment, we aim to generate new lyrics
+                        specific to ten different genres and shed some light on several related aspects like their
+                        popularity prediction, clustering and genre classification.
+                    </p>
+                </BlogIntro>
                 <div style={{ textAlign: "center" }}>
                     <div className="row">
                         <div className="col-sm-6">

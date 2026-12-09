@@ -1,6 +1,7 @@
 import React from 'react';
 import Prism from "prismjs";
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 
 import "../styles/prism.css";
 
@@ -27,21 +28,22 @@ export default class Applemusic extends React.Component {
     render() {
         return (
             <div className="language-python">
-                <div className="row bhead">
-                    <FaItunesNote className="bigger gt1" />
-                </div>
-                <h1 className="title">Analysing Apple Music Activity</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Analysing Apple Music Activity"}></Sharer>
-                <p className="introduction">
-                    In this post we will explore apple music data of a user collected over a duration of two years. We will try to infer listening habits and other music specific traits of user from the data. You can perform a similar analysis of your own apple music data, which can be obtained by submitting a request at <a href="https://privacy.apple.com/">https://privacy.apple.com/</a> under the Apple Media Services information category.
-                </p>
-                <p>
-                    The code for this post is available as a jupyter notebook on Google Colab.<br></br><br></br>
-                    <button className="btn btn-warning"><a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none" }} href="https://colab.research.google.com/drive/16cWFwa_f9KO7M9PBX4sk18KP3Jjrqa2M?usp=sharing"><b style={{ padding: "0 10px 0 0px" }}>Open in Google Colab</b><FaExternalLinkAlt /></a></button>
-                </p>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaItunesNote className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Analysing Apple Music Activity</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Analysing Apple Music Activity"}></Sharer>
+                    <p className="introduction">
+                        In this post we will explore apple music data of a user collected over a duration of two years. We will try to infer listening habits and other music specific traits of user from the data. You can perform a similar analysis of your own apple music data, which can be obtained by submitting a request at <a href="https://privacy.apple.com/">https://privacy.apple.com/</a> under the Apple Media Services information category.
+                    </p>
+                    <p>
+                        The code for this post is available as a jupyter notebook on Google Colab.<br></br><br></br>
+                        <button className="btn btn-warning"><a target="_blank" rel="noopener noreferrer" style={{ color: "black", textDecoration: "none" }} href="https://colab.research.google.com/drive/16cWFwa_f9KO7M9PBX4sk18KP3Jjrqa2M?usp=sharing"><b style={{ padding: "0 10px 0 0px" }}>Open in Google Colab</b><FaExternalLinkAlt /></a></button>
+                    </p>
 
-                <hr style={{ backgroundColor: "white" }}></hr>
+                </BlogIntro>
                 <h3 className="headings">Exploring the Dataset</h3>
                 <p>
                     Apple music dataset consists of multiple files, out of which we are only concerned about <b>Apple Music Play Activity.csv</b> in the <b>Apple Music Activity</b> activity folder. This file contains details about the playback history of the user across all of their devices on which apple music app is being used.

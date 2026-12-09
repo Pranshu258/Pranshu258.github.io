@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from '../sharer';
+import BlogIntro from '../blog-intro';
 
 import '../styles/fonts.css';
 import '../styles/blog.css';
@@ -13,24 +14,25 @@ export default class Aibn extends React.Component {
     render() {
         return (
             <div>
-                <div className="row bhead">
-                    <FaBugs className="bigger gt1" />
-                </div>
-                <h1 className="title">Algorithms Inspired by Nature</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Algorithms Inspired by Nature"}></Sharer>
-                <p className="introduction">
-                    Nature is known to be the best optimizer. Natural processes most often than not reach an
-                    optimal equilibrium. Scientists have always strived to understand and model such processes.
-                    Thus, many algorithms exist today that are inspired by nature. Many of these algorithms
-                    and heuristics can be used to solve problems for which no polynomial time algorithms exist,
-                    such as Job Shop Scheduling and many other Combinatorial Optimization problems. We will
-                    discuss some of these algorithms and heuristics and how they help us solve complex problems
-                    of practical importance.
-                </p>
-                <a href="https://arxiv.org/pdf/1903.01893.pdf"><button className="btn btn-danger">Full PDF Article &nbsp;<FaExternalLinkAlt /></button></a>
-                <br></br><br></br>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaBugs className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Algorithms Inspired by Nature</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Algorithms Inspired by Nature"}></Sharer>
+                    <p className="introduction">
+                        Nature is known to be the best optimizer. Natural processes most often than not reach an
+                        optimal equilibrium. Scientists have always strived to understand and model such processes.
+                        Thus, many algorithms exist today that are inspired by nature. Many of these algorithms
+                        and heuristics can be used to solve problems for which no polynomial time algorithms exist,
+                        such as Job Shop Scheduling and many other Combinatorial Optimization problems. We will
+                        discuss some of these algorithms and heuristics and how they help us solve complex problems
+                        of practical importance.
+                    </p>
+                    <a href="https://arxiv.org/pdf/1903.01893.pdf"><button className="btn btn-danger">Full PDF Article &nbsp;<FaExternalLinkAlt /></button></a>
+                    <br></br><br></br>
+                </BlogIntro>
                 <h3 className="headings">Heuristics and Metaheuristics</h3>
                 <p>
                     A heuristic can be thought of as a rule of thumb that will hopefully find a good solution for a given problem. These techniques are mainly applied to complex convex multivariate

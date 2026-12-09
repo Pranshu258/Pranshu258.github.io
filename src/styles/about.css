@@ -1,0 +1,121 @@
+.body.content.home-page {
+    display: block;
+    padding: 0;
+}
+
+.home-page > .container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.intro-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 120px clamp(24px, 4vw, 80px);
+}
+
+.intro-hero-content {
+    display: grid;
+    grid-template-columns: auto clamp(32rem, calc(100vw - 33rem), 42rem);
+    align-items: start;
+    gap: 48px;
+    width: max-content;
+    max-width: 100%;
+    text-align: left;
+}
+
+.intro-portrait {
+    display: block;
+    width: auto;
+    height: var(--intro-portrait-height, 360px);
+}
+
+.intro-role,
+.intro-hero-footer {
+    font-family: 'Cascadia', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.intro-title {
+    margin: 0 0 24px;
+}
+
+.intro-bio {
+    max-width: 60ch;
+    font-size: clamp(0.95rem, 1.35vw, 1.5rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+}
+
+.intro-bio > p {
+    margin: 0 0 16px;
+}
+
+.intro-bio > .intro-role {
+    margin: 28px 0 0;
+    opacity: 0.8;
+}
+
+.intro-hero-footer {
+    position: absolute;
+    bottom: 28px;
+    left: clamp(24px, 4vw, 80px);
+    right: clamp(24px, 4vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro-explore,
+.intro-explore:hover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--intro-text-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.intro-explore svg {
+    font-size: 1.25rem;
+    transform: rotate(90deg);
+}
+
+.intro-explore:focus-visible {
+    outline: 2px solid var(--intro-text-color);
+    outline-offset: 6px;
+}
+
+@media (max-width: 991px) {
+    .intro-bio {
+        font-size: 0.95rem;
+    }
+
+    .intro-hero-content {
+        display: block;
+        width: 100%;
+        max-width: 42rem;
+    }
+
+    .intro-portrait {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        margin-bottom: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .intro-hero {
+        padding: 120px 24px;
+    }
+
+}

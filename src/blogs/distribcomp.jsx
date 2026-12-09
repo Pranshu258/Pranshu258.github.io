@@ -1,5 +1,6 @@
 import React from 'react';
 import Sharer from "../sharer";
+import BlogIntro from '../blog-intro';
 
 import '../styles/fonts.css';
 import '../styles/blog.css';
@@ -13,16 +14,17 @@ export default class DistribComp extends React.Component {
     render() {
         return (
             <div className="language-go">
-                <div className="row bhead">
-                    <FaComputer className="bigger gt1" />
-                </div>
-                <h1 className="title">Distributed Computing with MapReduce</h1>
-                <p>Pranshu Gupta, {this.props.date}</p>
-                <Sharer link={window.location.href} title={"Distributed Computing with MapReduce"}></Sharer>
-                <p className="introduction">
-                    MapReduce was one of the first frameworks that democratized distributed computing, by making it easier for engineers to write applications that run on distributed systems without having distributed computing expertise. It helped Google and its developers to build highly parallelized and fault-tolerant systems, without wasting time in writing code to enable parallelism and focus on the business logic instead. In this article, we will try to understand how MapReduce helps us build such systems.
-                </p>
-                <hr style={{ backgroundColor: "white" }}></hr>
+                <BlogIntro slug={this.props.slug}>
+                    <div className="row bhead">
+                        <FaComputer className="bigger gt1" />
+                    </div>
+                    <h1 className="title">Distributed Computing with MapReduce</h1>
+                    <p>Pranshu Gupta, {this.props.date}</p>
+                    <Sharer link={window.location.href} title={"Distributed Computing with MapReduce"}></Sharer>
+                    <p className="introduction">
+                        MapReduce was one of the first frameworks that democratized distributed computing, by making it easier for engineers to write applications that run on distributed systems without having distributed computing expertise. It helped Google and its developers to build highly parallelized and fault-tolerant systems, without wasting time in writing code to enable parallelism and focus on the business logic instead. In this article, we will try to understand how MapReduce helps us build such systems.
+                    </p>
+                </BlogIntro>
                 <h2 className="headings">Distributed Systems</h2>
                 <p>
                     A distributed system is a set of co-operating computers that are communicating with each other over the network to get some tasks done. Such systems are generally used for big websites, peer to peer file sharing platforms, big data computation, and geo-redundancy.

@@ -1,4 +1,6 @@
 import React from 'react';
+import { createIntroGradient } from './utils/intro-gradient';
+import './styles/intro-background.css';
 import './styles/footer.css';
 import { FaFacebook, FaGithub, FaGoodreads, FaInstagram, FaLinkedin, FaRss, FaSpotify, FaYoutube } from 'react-icons/fa6';
 
@@ -8,15 +10,15 @@ export default class Footer extends React.Component {
     render() {
         const year = new Date().getFullYear();
         return (
-            <footer>
+            <footer className="site-footer intro-background" style={createIntroGradient('footer')}>
+                <div className="intro-grain" aria-hidden="true" />
                 <div className="row-fluid" id="footerContent">
                     <div className="col-sm-2">
                     </div>
                     <div className="col-sm-8" style={{ color: "var(--footer-text-color)", textAlign: "center" }}>
                         <nav className="footer-nav">
-                            <a href="/#publications" className="footer-nav-link">Papers</a>
+                            <a href="/#publications" className="footer-nav-link">Research</a>
                             <a href="/#blog" className="footer-nav-link">Blog</a>
-                            <a href="/#learning" className="footer-nav-link">Learning</a>
                             <a href="/#projects" className="footer-nav-link">Projects</a>
                             <a href="/#artworks" className="footer-nav-link">Artworks</a>
                         </nav>
