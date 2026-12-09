@@ -14,16 +14,17 @@
 @font-palette-values --nabla-brand {
   font-family: "Nabla";
   override-colors:
-    0 #207d42,
-    1 #207d42,
-    2 #207d42,
-    3 #207d42,
-    4 #207d42,
-    5 #207d42,
-    6 #207d42,
-    7 #207d42,
-    8 #207d42,
-    9 #207d42;
+    /* Font palette descriptors cannot resolve CSS custom properties. */
+    0 #1e6ef3,
+    1 #1e6ef3,
+    2 #1e6ef3,
+    3 #1e6ef3,
+    4 #1e6ef3,
+    5 #1e6ef3,
+    6 #1e6ef3,
+    7 #1e6ef3,
+    8 #1e6ef3,
+    9 #1e6ef3;
 }
 
 .nabla-base {

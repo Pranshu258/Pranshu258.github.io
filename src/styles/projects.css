@@ -68,7 +68,7 @@
 
 .blog-card:hover {
     border-left-color: var(--ui-accent);
-    background: rgba(32, 125, 66, 0.06);
+    background: color-mix(in srgb, var(--brand-100) 6%, transparent);
 }
 
 .pub-card p:last-child,
@@ -86,7 +86,7 @@
 
 .pub-card:hover {
     border-left-color: var(--ui-accent);
-    background: rgba(32, 125, 66, 0.06);
+    background: color-mix(in srgb, var(--brand-100) 6%, transparent);
 }
 
 .pub-venue-row {
@@ -131,7 +131,7 @@
 
 .accordion-item.open {
     border-left-color: var(--ui-accent);
-    background: rgba(32, 125, 66, 0.05);
+    background: color-mix(in srgb, var(--brand-100) 5%, transparent);
 }
 
 .accordion-header {
@@ -153,12 +153,12 @@
 }
 
 .accordion-header:focus-visible {
-    outline: 2px solid rgba(74, 184, 112, 0.6);
+    outline: 2px solid color-mix(in srgb, var(--ui-accent) 60%, transparent);
     outline-offset: -2px;
 }
 
 .accordion-header:hover {
-    background: rgba(32, 125, 66, 0.04);
+    background: color-mix(in srgb, var(--brand-100) 4%, transparent);
 }
 
 .accordion-title {
@@ -282,7 +282,7 @@
 
 .bento-card {
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(32, 125, 66, 0.25);
+    border: 1px solid color-mix(in srgb, var(--brand-100) 25%, transparent);
     border-radius: 12px;
     padding: 22px 24px;
     transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
@@ -294,9 +294,9 @@
 }
 
 .bento-card:hover {
-    box-shadow: 0 0 24px rgba(32, 125, 66, 0.22);
-    border-color: rgba(32, 125, 66, 0.55);
-    background: rgba(32, 125, 66, 0.05);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--brand-100) 22%, transparent);
+    border-color: color-mix(in srgb, var(--brand-100) 55%, transparent);
+    background: color-mix(in srgb, var(--brand-100) 5%, transparent);
     text-decoration: none;
 }
 

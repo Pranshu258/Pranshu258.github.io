@@ -23,20 +23,20 @@ const IconGradientDefs = () => (
     >
         <defs>
             <linearGradient id="icon-gradient-gt1" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#207d42" />
-                <stop offset="100%" stopColor="#196634" />
+                <stop offset="0%" stopColor="var(--brand-100)" />
+                <stop offset="100%" stopColor="var(--brand-300)" />
             </linearGradient>
             <linearGradient id="icon-gradient-gt2" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#196634" />
-                <stop offset="100%" stopColor="#134f28" />
+                <stop offset="0%" stopColor="var(--brand-300)" />
+                <stop offset="100%" stopColor="var(--brand-500)" />
             </linearGradient>
             <linearGradient id="icon-gradient-gt3" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#207d42" />
-                <stop offset="100%" stopColor="#0c351b" />
+                <stop offset="0%" stopColor="var(--brand-100)" />
+                <stop offset="100%" stopColor="var(--brand-700)" />
             </linearGradient>
             <linearGradient id="icon-gradient-gt4" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#134f28" />
-                <stop offset="100%" stopColor="#0c351b" />
+                <stop offset="0%" stopColor="var(--brand-500)" />
+                <stop offset="100%" stopColor="var(--brand-700)" />
             </linearGradient>
         </defs>
     </svg>

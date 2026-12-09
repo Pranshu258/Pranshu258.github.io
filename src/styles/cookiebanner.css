@@ -5,7 +5,7 @@
     right: 0;
     z-index: 9999;
     background-color: var(--page-background);
-    border-top: 1px solid rgba(32, 125, 66, 0.35);
+    border-top: 1px solid color-mix(in srgb, var(--brand-100) 35%, transparent);
     padding: 14px 20px;
     box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.35);
 }
@@ -48,7 +48,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: opacity 0.2s ease, box-shadow 0.2s ease;
-    border: 1px solid rgba(32, 125, 66, 0.5);
+    border: 1px solid color-mix(in srgb, var(--brand-100) 50%, transparent);
 }
 
 .cookie-banner__btn--decline {
@@ -70,5 +70,5 @@
 .cookie-banner__btn--accept:hover {
     background: var(--brand-300);
     border-color: var(--brand-300);
-    box-shadow: 0 0 8px rgba(32, 125, 66, 0.45);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--brand-100) 45%, transparent);
 }

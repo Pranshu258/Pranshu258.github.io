@@ -180,7 +180,7 @@
 /* ── Section callout ─────────────────────────────────────────────── */
 .llm-callout {
     border-left: 3px solid var(--brand-100);
-    background-color: rgba(32, 125, 66, 0.08);
+    background-color: color-mix(in srgb, var(--brand-100) 8%, transparent);
     padding: 14px 18px;
     border-radius: 0 6px 6px 0;
     margin: 0 0 1.25rem 0;
@@ -221,6 +221,6 @@
 }
 
 [data-theme="dark"] .llm-callout {
-    background-color: rgba(32, 125, 66, 0.22);
-    border-left-color: #3aad62;
+    background-color: color-mix(in srgb, var(--brand-100) 22%, transparent);
+    border-left-color: var(--ui-accent);
 }

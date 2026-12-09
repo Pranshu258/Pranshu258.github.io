@@ -6,7 +6,7 @@
 .st-tracker {
   --st-muted: color-mix(in srgb, var(--surface-text-color) 45%, transparent);
   --st-faint: color-mix(in srgb, var(--surface-text-color) 25%, transparent);
-  --st-today-bg: rgba(32, 125, 66, 0.06);
+  --st-today-bg: color-mix(in srgb, var(--brand-100) 6%, transparent);
   --st-today-border: var(--brand-100);
 }
 
@@ -34,7 +34,7 @@
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--brand-100), var(--ui-accent));
-  box-shadow: 0 0 6px rgba(74,184,112,.4);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ui-accent) 40%, transparent);
   transition: width .5s ease;
 }
 
@@ -67,9 +67,9 @@
   color: var(--surface-text-color); transition: all .15s;
   border-left: 2px solid transparent; border-radius: 0 3px 3px 0;
 }
-.st-phase-btn:hover { background: rgba(32,125,66,.06); }
+.st-phase-btn:hover { background: color-mix(in srgb, var(--brand-100) 6%, transparent); }
 .st-phase-btn.active {
-  background: rgba(32,125,66,.1);
+  background: color-mix(in srgb, var(--brand-100) 10%, transparent);
   color: var(--ui-accent);
   font-weight: 600;
   border-left-color: var(--ui-accent);
@@ -91,7 +91,7 @@
   margin-top: 28px;
   transition: all .15s;
 }
-.st-settings-link:hover { border-color: var(--ui-accent); color: var(--ui-accent); background: rgba(32,125,66,.07); }
+.st-settings-link:hover { border-color: var(--ui-accent); color: var(--ui-accent); background: color-mix(in srgb, var(--brand-100) 7%, transparent); }
 
 /* ── Phase header ── */
 .st-phase-header {
@@ -169,7 +169,7 @@
   color: var(--st-muted);
 }
 .st-week-badge.done {
-  background: rgba(32,125,66,.12);
+  background: color-mix(in srgb, var(--brand-100) 12%, transparent);
   color: var(--ui-accent);
 }
 .st-chevron {
@@ -225,8 +225,8 @@ html[data-theme="light"] .st-day { color: #777777; }
   padding: 3px 10px;
   font-size: 0.75rem;
   line-height: 1.2;
-  background: rgba(19,79,40,.15);
-  border: 1px solid rgba(19,79,40,.25);
+  background: color-mix(in srgb, var(--brand-500) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-500) 25%, transparent);
   white-space: nowrap;
   color: var(--pill-text-color);
   text-decoration: none !important;
@@ -234,10 +234,10 @@ html[data-theme="light"] .st-day { color: #777777; }
   display: inline-block;
 }
 .st-resources a:hover {
-  box-shadow: 0 2px 8px rgba(19,79,40,.35);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-500) 35%, transparent);
   color: var(--pill-text-color) !important;
-  background: rgba(19,79,40,.28);
-  border-color: rgba(19,79,40,.5);
+  background: color-mix(in srgb, var(--brand-500) 28%, transparent);
+  border-color: color-mix(in srgb, var(--brand-500) 50%, transparent);
   text-decoration: none !important;
   transform: translateY(-1px);
 }
@@ -283,7 +283,7 @@ html[data-theme="light"] .st-day { color: #777777; }
   border-radius: 3px;
   transition: background .15s;
 }
-.st-res-list li:hover { background: rgba(32,125,66,.08); }
+.st-res-list li:hover { background: color-mix(in srgb, var(--brand-100) 8%, transparent); }
 .st-res-list a {
   display: flex; align-items: baseline; gap: 8px;
   padding: 5px 8px;

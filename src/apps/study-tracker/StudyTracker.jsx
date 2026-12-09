@@ -207,7 +207,7 @@ export default function StudyTracker() {
         >
             {/* Phase header */}
             <div className="st-phase-header" style={{
-                background: `linear-gradient(to right, rgba(32,125,66,0.18) ${prog.pct}%, color-mix(in srgb, var(--surface-text-color) 4%, transparent) ${prog.pct}%)`
+                background: `linear-gradient(to right, color-mix(in srgb, var(--brand-100) 18%, transparent) ${prog.pct}%, color-mix(in srgb, var(--surface-text-color) 4%, transparent) ${prog.pct}%)`
             }}>
                 <div className="st-phase-header-inner">
                     <span className="st-phase-num">{phase.id}</span>

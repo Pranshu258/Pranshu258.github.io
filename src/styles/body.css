@@ -1,9 +1,9 @@
 :root {
-    --brand-100: #207d42;
-    --brand-300: #196634;
-    --brand-500: #134f28;
-    --brand-700: #0c351b;
-    --ui-accent: #4ab870;
+    --brand-100: #1e6ef3;
+    --brand-300: color-mix(in srgb, var(--brand-100) 82%, black);
+    --brand-500: color-mix(in srgb, var(--brand-100) 63%, black);
+    --brand-700: color-mix(in srgb, var(--brand-100) 42%, black);
+    --ui-accent: color-mix(in srgb, var(--brand-100) 75%, white);
     --body-background: linear-gradient(to right, #111111, #222222);
     --body-text-color: #ffffff;
     --surface-background: #141414;
@@ -14,12 +14,12 @@
     --page-background: #050505;
     --nav-background: linear-gradient(-45deg, #000000, #111111, #222222, #333333);
     --nav-text-color: #ffffff;
-    --nav-button-hover-bg: linear-gradient(to bottom, rgba(32, 125, 66, 0.22) 0%, rgba(32, 125, 66, 0.06) 100%);
-    --nav-button-border: rgba(32, 125, 66, 0.65);
-    --nav-button-focus-ring: rgba(32, 125, 66, 0.35);
+    --nav-button-hover-bg: linear-gradient(to bottom, color-mix(in srgb, var(--brand-100) 22%, transparent) 0%, color-mix(in srgb, var(--brand-100) 6%, transparent) 100%);
+    --nav-button-border: color-mix(in srgb, var(--brand-100) 65%, transparent);
+    --nav-button-focus-ring: color-mix(in srgb, var(--brand-100) 35%, transparent);
     --footer-background: linear-gradient(to right, #111111, #222222);
     --footer-text-color: #ffffff;
-    --footer-border-color: rgba(32, 125, 66, 0.2);
+    --footer-border-color: color-mix(in srgb, var(--brand-100) 20%, transparent);
     --toggle-icon-color: #ffffff;
     --toggle-focus-ring: rgba(255, 255, 255, 0.4);
     --navbar-toggler-icon: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1.0)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
@@ -39,7 +39,7 @@ html[data-theme="light"] {
     --surface-text-color: #1a1a1a;
     --divider-color: #d0d0d0;
     --primary-link-color: #111111;
-    --primary-link-hover-color: #207d42;
+    --primary-link-hover-color: var(--brand-100);
     --page-background: #e8e8e8;
     --nav-background: linear-gradient(-45deg, #000000, #111111, #1c1c1c, #111111);
     --nav-text-color: #f5f5f5;
@@ -54,7 +54,7 @@ html[data-theme="light"] {
     --navbar-toggler-icon: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(245,245,245,1.0)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
     --blog-surface-background: #f9f6ee;
     --pill-text-color: #1a1a1a;
-    --ui-accent: #207d42;
+    --ui-accent: var(--brand-100);
 }
 
 .featuredText {
@@ -68,14 +68,14 @@ html[data-theme="light"] {
     padding: 3px 10px;
     font-size: 0.75rem;
     line-height: 1.2;
-    background: rgba(19, 79, 40, 0.15);
-    border: 1px solid rgba(19, 79, 40, 0.25);
+    background: color-mix(in srgb, var(--brand-500) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-500) 25%, transparent);
     white-space: nowrap;
     color: var(--pill-text-color);
 }
 
 .paperpill:hover {
-    box-shadow: 0 0 6px rgba(19, 79, 40, 0.25);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--brand-500) 25%, transparent);
     color: var(--pill-text-color);
 }
 
@@ -94,14 +94,14 @@ html[data-theme="light"] {
     padding: 3px 10px;
     font-size: 0.75rem;
     line-height: 1.2;
-    background: rgba(32, 125, 66, 0.12);
-    border: 1px solid rgba(32, 125, 66, 0.22);
+    background: color-mix(in srgb, var(--brand-100) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-100) 22%, transparent);
     white-space: nowrap;
     color: var(--pill-text-color);
 }
 
 .blogpill:hover {
-    box-shadow: 0 0 6px rgba(32, 125, 66, 0.22);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--brand-100) 22%, transparent);
     color: var(--pill-text-color);
 }
 
@@ -112,14 +112,14 @@ html[data-theme="light"] {
     padding: 3px 10px;
     font-size: 0.75rem;
     line-height: 1.2;
-    background: rgba(25, 102, 52, 0.12);
-    border: 1px solid rgba(25, 102, 52, 0.22);
+    background: color-mix(in srgb, var(--brand-300) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-300) 22%, transparent);
     white-space: nowrap;
     color: var(--pill-text-color);
 }
 
 .projectpill:hover {
-    box-shadow: 0 0 6px rgba(25, 102, 52, 0.22);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--brand-300) 22%, transparent);
     color: var(--pill-text-color);
 }
 
@@ -152,7 +152,7 @@ hr {
 }
 
 svg.gt1 {
-    color: #207d42;
+    color: var(--brand-100);
 }
 
 svg.gt1 [fill]:not([fill='none']) {
@@ -164,7 +164,7 @@ svg.gt1 [stroke]:not([stroke='none']) {
 }
 
 svg.gt2 {
-    color: #196634;
+    color: var(--brand-300);
 }
 
 svg.gt2 [fill]:not([fill='none']) {
@@ -176,7 +176,7 @@ svg.gt2 [stroke]:not([stroke='none']) {
 }
 
 svg.gt3 {
-    color: #196634;
+    color: var(--brand-300);
 }
 
 svg.gt3 [fill]:not([fill='none']) {
@@ -188,7 +188,7 @@ svg.gt3 [stroke]:not([stroke='none']) {
 }
 
 svg.gt4 {
-    color: #134f28;
+    color: var(--brand-500);
 }
 
 svg.gt4 [fill]:not([fill='none']) {
