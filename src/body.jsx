@@ -138,7 +138,7 @@ export default class Body extends React.Component {
                                     <img
                                         className="showcase-hero-image"
                                         src={blogHero}
-                                        alt="Watercolor of two blue and ivory conversation bubbles"
+                                        alt="Watercolor portraits of friendly AI assistant mascots on a light pastel wash"
                                         width="1089"
                                         height="1445"
                                         loading="lazy"
@@ -180,9 +180,9 @@ export default class Body extends React.Component {
                                     <img
                                         className="showcase-hero-image"
                                         src={projectHero}
-                                        alt="Watercolor of a swirling vector field over a triangular mesh"
-                                        width="550"
-                                        height="732"
+                                        alt="Watercolor triangular mesh with subtle blue and teal shading"
+                                        width="1089"
+                                        height="1445"
                                         loading="lazy"
                                         decoding="async"
                                     />

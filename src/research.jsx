@@ -40,7 +40,7 @@ export default function Research() {
                         <img
                             className="showcase-hero-image"
                             src={featuredArtwork}
-                            alt="Watercolor of a circular blue evil eye against a teal-gray wash"
+                            alt="Watercolor of a spotlight changing expressive speech bubbles into smaller, orderly ones"
                             width="1089"
                             height="1445"
                             loading="lazy"
