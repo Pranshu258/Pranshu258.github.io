@@ -94,6 +94,12 @@
     outline-offset: 6px;
 }
 
+@media (min-width: 768px) {
+    .intro-hero {
+        min-height: min(100svh, 1000px);
+    }
+}
+
 @media (max-width: 991px) {
     .intro-bio {
         font-size: 0.95rem;

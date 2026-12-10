@@ -67,3 +67,9 @@
     outline: 2px solid var(--intro-text-color);
     outline-offset: 6px;
 }
+
+@media (min-width: 768px) {
+    .blog-intro {
+        min-height: calc(min(100svh, 1000px) - var(--blog-intro-top, 40px));
+    }
+}
