@@ -96,7 +96,7 @@
 
 @media (min-width: 768px) {
     .intro-hero {
-        min-height: min(100svh, 850px);
+        min-height: min(100svh, 1000px);
     }
 }
 

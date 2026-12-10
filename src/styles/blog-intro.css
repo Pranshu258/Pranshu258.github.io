@@ -70,6 +70,6 @@
 
 @media (min-width: 768px) {
     .blog-intro {
-        min-height: calc(min(100svh, 850px) - var(--blog-intro-top, 40px));
+        min-height: calc(min(100svh, 1000px) - var(--blog-intro-top, 40px));
     }
 }
