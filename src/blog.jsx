@@ -11,7 +11,7 @@ import './styles/blog.css';
 import blogPosterLight from './images/open-doodles-clumsy-man-dropping-documents-and-files.svg';
 import blogPosterDark from './images/open-doodles-clumsy-man-dropping-documents-and-files-dark.svg';
 
-function ThemedPosterImg({ style }) {
+function ThemedPosterImg() {
     const [isDark, setIsDark] = useState(
         () => document.documentElement.getAttribute('data-theme') === 'dark'
     );
@@ -22,7 +22,7 @@ function ThemedPosterImg({ style }) {
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
         return () => observer.disconnect();
     }, []);
-    return <img alt="" src={isDark ? blogPosterDark : blogPosterLight} className="img-fluid blog-poster-img" style={style} />;
+    return <img alt="" src={isDark ? blogPosterDark : blogPosterLight} className="img-fluid blog-poster-img" />;
 }
 
 function BlogArticle({ blog, BlogComponent }) {
@@ -37,10 +37,6 @@ function BlogArticle({ blog, BlogComponent }) {
                     <div className="col-lg-9">
                         <div className="blog-article-content">
                             <BlogComponent date={blog.date} slug={blog.slug} />
-                            <br />
-                            <ThemedPosterImg style={{ margin: '20px 0' }} />
-                            <h4 className="montserrat" style={{ fontWeight: 'bold' }}>blog by Pranshu Gupta</h4>
-                            <small>Illustration by <a href="https://icons8.com/illustrations/author/206397">Pablo Marquez Ouch!</a></small>
                             <div className="row-fluid">
                                 <nav style={{ marginTop: '30px', borderTop: 'none' }}>
                                     <h6 className="montserrat" style={{ fontWeight: 'bold' }}>More Articles</h6>
@@ -58,6 +54,9 @@ function BlogArticle({ blog, BlogComponent }) {
                                     </ul>
                                 </nav>
                             </div>
+                            <ThemedPosterImg />
+                            <h4 className="montserrat" style={{ fontWeight: 'bold' }}>blog by Pranshu Gupta</h4>
+                            <small>Illustration by <a href="https://icons8.com/illustrations/author/206397">Pablo Marquez Ouch!</a></small>
                         </div>
                     </div>
                     <div className="col-lg-3"><br /><br /><br /></div>
