@@ -271,6 +271,10 @@ figcaption {
 
 /* Ouch! illustration poster — dark variant is a purpose-built SVG;
    no filter needed here. */
+.blog-poster-img {
+    display: block;
+    margin: 172px 0 20px;
+}
 
 /* ── Tables ─────────────────────────────────────────────────────────── */
 .blog-content table {
