@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { SiNvidia, SiHuggingface } from 'react-icons/si';
 import offloadFlowSvg from './offload-chart.svg?raw';
-import Prism from 'prismjs';
+import Prism from '../../prism';
 import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-c';
 import 'prismjs/components/prism-cpp';

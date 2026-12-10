@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import kvcDiagram1Svg from './kvc-diagram1.svg?raw';
 import kvcDiagram4Svg from './kvc-diagram4.svg?raw';
-import Prism from 'prismjs';
+import Prism from '../../prism';
 import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-c';
 import 'prismjs/components/prism-cpp';
