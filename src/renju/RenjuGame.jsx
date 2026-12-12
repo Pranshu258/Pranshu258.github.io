@@ -608,7 +608,8 @@ function RenjuGame({ mode = 'pvai' }) {
                 <div style={{ fontSize: '0.78em', color: '#f87171', marginBottom: '14px', maxWidth: '260px', textAlign: 'center' }}>
                   ⚠ {nnModelError || 'Failed to load model'}
                   <div style={{ marginTop: '4px', opacity: 0.7 }}>
-                    Run the training pipeline first. See <code>train/README.md</code>.
+                    Refresh the page, then rebuild the site after reinstalling dependencies
+                    if the error persists.
                   </div>
                 </div>
               )}
