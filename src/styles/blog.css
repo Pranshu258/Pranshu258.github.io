@@ -126,10 +126,10 @@ figcaption {
 /* General link colour inside blog surfaces.
    Excludes anchors that are children of <button> so button text colour is
    governed by Bootstrap rather than the surface text variable. */
-.blog-content a:not(.llm-accordion-item):not(.llm-back-link):not(.llm-nav-btn):not(button > a):not(.sharerTrigger):not(.github-source-btn) {
+.blog-content a:not(.llm-accordion-item):not(.llm-back-link):not(.llm-nav-btn):not(.blog-article-nav-card):not(button > a):not(.sharerTrigger):not(.github-source-btn) {
     color: var(--surface-text-color) !important;
 }
-.blog-content a:not(.llm-accordion-item):not(.llm-back-link):not(.llm-nav-btn):not(button > a):not(.sharerTrigger):not(.github-source-btn):hover {
+.blog-content a:not(.llm-accordion-item):not(.llm-back-link):not(.llm-nav-btn):not(.blog-article-nav-card):not(button > a):not(.sharerTrigger):not(.github-source-btn):hover {
     text-decoration: underline;
 }
 /* Anchors nested inside <button> inherit the button's own text colour */
@@ -274,6 +274,119 @@ figcaption {
 .blog-poster-img {
     display: block;
     margin: 172px 0 20px;
+}
+
+/* ── Previous / next article navigation ────────────────────────────── */
+.blog-article-nav {
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid color-mix(in srgb, var(--surface-text-color) 20%, transparent);
+}
+
+.blog-article-nav-heading {
+    margin: 0 0 18px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.blog-article-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.blog-article-nav-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.blog-article-nav-card {
+    display: flex;
+    min-height: 158px;
+    flex-direction: column;
+    padding: 20px 22px;
+    border: 1px solid color-mix(in srgb, var(--surface-text-color) 20%, transparent);
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--surface-text-color) 3%, transparent);
+    color: var(--surface-text-color);
+    text-decoration: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.blog-article-nav-card:hover,
+.blog-article-nav-card:focus-visible {
+    border-color: var(--brand-100);
+    background-color: color-mix(in srgb, var(--surface-text-color) 7%, transparent);
+    color: var(--surface-text-color);
+    text-decoration: none;
+}
+
+.blog-article-nav-card:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand-100) 35%, transparent);
+    outline-offset: 3px;
+}
+
+.blog-article-nav-card-direction {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--brand-100);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.blog-article-nav-card-arrow {
+    flex: 0 0 auto;
+    font-size: 0.7rem;
+    transition: transform 0.18s ease;
+}
+
+.blog-article-nav-card-arrow.is-previous {
+    transform: rotate(180deg);
+}
+
+.blog-article-nav-card:hover .blog-article-nav-card-arrow,
+.blog-article-nav-card:focus-visible .blog-article-nav-card-arrow {
+    transform: translateX(3px);
+}
+
+.blog-article-nav-card:hover .blog-article-nav-card-arrow.is-previous,
+.blog-article-nav-card:focus-visible .blog-article-nav-card-arrow.is-previous {
+    transform: rotate(180deg) translateX(3px);
+}
+
+.blog-article-nav-card-title {
+    margin-bottom: 18px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.blog-article-nav-card-date {
+    margin-top: auto;
+    font-size: 0.78rem;
+    opacity: 0.65;
+}
+
+@media (max-width: 768px) {
+    .blog-article-nav {
+        margin-top: 52px;
+    }
+
+    .blog-article-nav-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blog-article-nav-card {
+        min-height: 142px;
+    }
 }
 
 /* ── Tables ─────────────────────────────────────────────────────────── */

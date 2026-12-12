@@ -1,6 +1,6 @@
 import React, { Suspense, useState, useEffect } from 'react';
-import { Route, Routes } from "react-router-dom";
-import { FaArrowLeft, FaArrowRight } from 'react-icons/fa6';
+import { Link, Route, Routes } from "react-router-dom";
+import { FaArrowRight } from 'react-icons/fa6';
 
 import { blogList } from './data/blogs'
 
@@ -25,6 +25,32 @@ function ThemedPosterImg() {
     return <img alt="" src={isDark ? blogPosterDark : blogPosterLight} className="img-fluid blog-poster-img" />;
 }
 
+function ArticleNavigationCard({ article, direction }) {
+    const isPrevious = direction === 'previous';
+    const icon = (
+        <FaArrowRight
+            className={`blog-article-nav-card-arrow ${isPrevious ? 'is-previous' : ''}`}
+            aria-hidden="true"
+        />
+    );
+
+    return (
+        <Link
+            to={`/blog/${article.slug}`}
+            className="blog-article-nav-card"
+            aria-label={`${isPrevious ? 'Previous' : 'Next'} article: ${article.name}`}
+        >
+            <span className="blog-article-nav-card-direction">
+                {isPrevious && icon}
+                <span>{isPrevious ? 'Previous article' : 'Next article'}</span>
+                {!isPrevious && icon}
+            </span>
+            <span className="blog-article-nav-card-title">{article.name}</span>
+            <span className="blog-article-nav-card-date">{article.date}</span>
+        </Link>
+    );
+}
+
 function BlogArticle({ blog, BlogComponent }) {
     const index = blogList.findIndex((entry) => entry.slug === blog.slug);
     const previous = blogList[index + 1];
@@ -37,23 +63,15 @@ function BlogArticle({ blog, BlogComponent }) {
                     <div className="col-lg-9">
                         <div className="blog-article-content">
                             <BlogComponent date={blog.date} slug={blog.slug} />
-                            <div className="row-fluid">
-                                <nav style={{ marginTop: '30px', borderTop: 'none' }}>
-                                    <h6 className="montserrat" style={{ fontWeight: 'bold' }}>More Articles</h6>
-                                    <ul style={{ listStyle: 'none', padding: 0 }}>
-                                        {previous && (
-                                            <li>
-                                                <FaArrowLeft aria-hidden="true" /> Previous: <a href={"/blog/" + previous.slug}>{previous.name}</a>
-                                            </li>
-                                        )}
-                                        {next && (
-                                            <li style={{ marginTop: '10px' }}>
-                                                <FaArrowRight aria-hidden="true" /> Next: <a href={"/blog/" + next.slug}>{next.name}</a>
-                                            </li>
-                                        )}
-                                    </ul>
-                                </nav>
-                            </div>
+                            <nav className="blog-article-nav" aria-labelledby="blog-article-nav-heading">
+                                <h2 id="blog-article-nav-heading" className="blog-article-nav-heading">
+                                    Continue reading
+                                </h2>
+                                <div className={`blog-article-nav-grid ${previous && next ? '' : 'is-single'}`}>
+                                    {previous && <ArticleNavigationCard article={previous} direction="previous" />}
+                                    {next && <ArticleNavigationCard article={next} direction="next" />}
+                                </div>
+                            </nav>
                             <ThemedPosterImg />
                             <h4 className="montserrat" style={{ fontWeight: 'bold' }}>blog by Pranshu Gupta</h4>
                             <small>Illustration by <a href="https://icons8.com/illustrations/author/206397">Pablo Marquez Ouch!</a></small>
