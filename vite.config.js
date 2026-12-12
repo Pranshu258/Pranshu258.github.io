@@ -3,21 +3,42 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
 
-// Serves ort-wasm-simd-threaded.mjs from node_modules in dev (as a proper ES
-// module — public/ files can't be imported as modules in Vite) and copies it
-// to the build output for production.
+const ORT_ASSET_PATTERN = /^ort-wasm-simd-threaded(?:\.(?:asyncify|jsep|jspi))?\.(?:mjs|wasm)$/;
+
+// Keep the ONNX Runtime JavaScript and WASM binaries on the same package version.
+// Stale files copied into public/ can load with newer bundled JavaScript and
+// cause opaque "no available backend" initialization failures.
 function ortWasmPlugin() {
   const ORT_DIST = path.resolve('node_modules/onnxruntime-web/dist');
+  const getRuntimeAssets = () =>
+    fs.readdirSync(ORT_DIST).filter(filename => ORT_ASSET_PATTERN.test(filename));
+
+  const copyRuntimeAssets = outDir => {
+    const assets = getRuntimeAssets();
+    if (assets.length === 0) {
+      throw new Error('onnxruntime-web runtime assets were not found in node_modules');
+    }
+
+    for (const filename of assets) {
+      fs.copyFileSync(
+        path.join(ORT_DIST, filename),
+        path.join(outDir, filename)
+      );
+    }
+  };
 
   return {
     name: 'ort-wasm',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const filename = decodeURIComponent((req.url || '').split('?')[0].slice(1));
-        if (filename === 'ort-wasm-simd-threaded.mjs') {
+        if (ORT_ASSET_PATTERN.test(filename)) {
           const filePath = path.join(ORT_DIST, filename);
           if (fs.existsSync(filePath)) {
-            res.setHeader('Content-Type', 'application/javascript');
+            res.setHeader(
+              'Content-Type',
+              filename.endsWith('.mjs') ? 'application/javascript' : 'application/wasm'
+            );
             res.setHeader('Cache-Control', 'public, max-age=3600');
             fs.createReadStream(filePath).pipe(res);
             return;
@@ -28,11 +49,7 @@ function ortWasmPlugin() {
     },
     writeBundle(options) {
       const outDir = options.dir || 'build';
-      const src = path.join(ORT_DIST, 'ort-wasm-simd-threaded.mjs');
-      const dest = path.join(outDir, 'ort-wasm-simd-threaded.mjs');
-      if (fs.existsSync(src) && !fs.existsSync(dest)) {
-        fs.copyFileSync(src, dest);
-      }
+      copyRuntimeAssets(outDir);
     },
   };
 }
