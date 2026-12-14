@@ -3,6 +3,7 @@ import { createIntroGradient } from './utils/intro-gradient';
 import './styles/intro-background.css';
 import './styles/footer.css';
 import { FaFacebook, FaGithub, FaGoodreads, FaInstagram, FaLinkedin, FaRss, FaSpotify, FaYoutube } from 'react-icons/fa6';
+import { LuArrowUpRight } from 'react-icons/lu';
 
 // import appleMusic from "./images/apple_music.svg"
 
@@ -18,6 +19,51 @@ export default class Footer extends React.Component {
                             <span>Pranshu</span>
                             <span>Gupta</span>
                         </div>
+                        <section className="footer-newsletter" aria-labelledby="footer-newsletter-heading">
+                            <h2 className="footer-group-heading" id="footer-newsletter-heading">Newsletter</h2>
+                            <p className="footer-newsletter-copy">
+                                New writing and project notes, delivered occasionally.
+                            </p>
+                            <form
+                                action="https://app.kit.com/forms/10316372/subscriptions"
+                                method="post"
+                                className="footer-newsletter-form"
+                                data-sv-form="10316372"
+                                data-uid="bf69a801e6"
+                            >
+                                <input type="hidden" name="referrer" value="https://pranshug.com/" />
+                                <label htmlFor="footer-newsletter-email" className="footer-newsletter-label">
+                                    Email address
+                                </label>
+                                <div className="footer-newsletter-controls">
+                                    <input
+                                        id="footer-newsletter-email"
+                                        className="footer-newsletter-input"
+                                        name="email_address"
+                                        type="email"
+                                        inputMode="email"
+                                        autoComplete="email"
+                                        placeholder="you@example.com"
+                                        aria-describedby="footer-newsletter-privacy"
+                                        required
+                                    />
+                                    <button className="footer-newsletter-button" type="submit">
+                                        Subscribe
+                                    </button>
+                                </div>
+                                <p className="footer-newsletter-privacy" id="footer-newsletter-privacy">
+                                    Unsubscribe anytime. No spam.
+                                </p>
+                            </form>
+                            <a
+                                className="footer-newsletter-provider"
+                                href="https://kit.com/features/forms"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Managed with Kit <LuArrowUpRight aria-hidden="true" />
+                            </a>
+                        </section>
                         <div className="footer-links">
                             <div className="footer-explore">
                                 <h2 className="footer-group-heading" id="footer-explore-heading">Explore</h2>

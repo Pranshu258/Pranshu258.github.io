@@ -105,7 +105,7 @@
 .footer-main {
     flex: 1;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(180px, 0.9fr) minmax(300px, 1.4fr) minmax(130px, 0.7fr) minmax(210px, 1fr);
     align-items: start;
     align-content: center;
     gap: 64px;
@@ -120,6 +120,113 @@
 
 .footer-wordmark span {
     display: block;
+}
+
+.footer-newsletter {
+    max-width: 440px;
+}
+
+.footer-newsletter-copy {
+    max-width: 34ch;
+    margin: -4px 0 22px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--footer-text-color);
+    opacity: 0.65;
+}
+
+.footer-newsletter-form {
+    margin: 0;
+}
+
+.footer-newsletter-label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Cascadia', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--footer-text-color);
+}
+
+.footer-newsletter-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-newsletter-input {
+    min-width: 0;
+    flex: 1;
+    min-height: 46px;
+    padding: 11px 12px;
+    border: 1px solid color-mix(in srgb, var(--surface-text-color) 35%, transparent);
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--surface-text-color) 8%, transparent);
+    color: var(--footer-text-color);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-newsletter-input::placeholder {
+    color: var(--footer-text-color);
+    opacity: 0.45;
+}
+
+.footer-newsletter-input:hover,
+.footer-newsletter-input:focus-visible {
+    border-color: var(--surface-text-color);
+    background-color: color-mix(in srgb, var(--surface-text-color) 12%, transparent);
+}
+
+.footer-newsletter-input:focus-visible,
+.footer-newsletter-button:focus-visible,
+.footer-newsletter-provider:focus-visible {
+    outline: 2px solid var(--toggle-focus-ring);
+    outline-offset: 3px;
+}
+
+.footer-newsletter-button {
+    min-height: 46px;
+    padding: 11px 16px;
+    border: 1px solid var(--surface-text-color);
+    border-radius: 8px;
+    background-color: var(--brand-100);
+    color: var(--footer-text-color);
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+}
+
+.footer-newsletter-button:hover {
+    opacity: 0.82;
+}
+
+.footer-newsletter-privacy,
+.footer-newsletter-provider {
+    margin: 10px 0 0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--footer-text-color);
+    opacity: 0.5;
+}
+
+.footer-newsletter-provider {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.footer-newsletter-provider:hover {
+    color: var(--footer-text-color);
+    opacity: 1;
 }
 
 .footer-links {
@@ -171,7 +278,20 @@
     border-radius: 8px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-wordmark,
+    .footer-newsletter {
+        grid-column: 1 / -1;
+    }
+
+    .footer-newsletter {
+        width: 100%;
+    }
+
     #footerul {
         grid-template-columns: max-content;
     }
@@ -185,5 +305,17 @@
 
     .footer-wordmark {
         grid-column: 1 / -1;
+    }
+
+    .footer-newsletter-controls {
+        flex-direction: column;
+    }
+
+    .footer-explore {
+        text-align: left;
+    }
+
+    .footer-explore .footer-nav {
+        align-items: flex-start;
     }
 }
