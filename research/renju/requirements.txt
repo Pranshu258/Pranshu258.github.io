@@ -1,0 +1,1 @@
+renju @ git+https://github.com/wind23/renju-python.git@eaa8108f6461d8c5e5bcbae84a42e8b125567b79
